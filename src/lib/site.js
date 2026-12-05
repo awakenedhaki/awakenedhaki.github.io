@@ -39,9 +39,19 @@ export const social = [
     href: "https://github.com/awakenedhaki",
   },
   {
+    id: "bluesky",
+    label: "Bluesky",
+    href: "https://bsky.app/profile/awakenedhaki.bsky.social",
+  },
+  {
     id: "linkedin",
     label: "LinkedIn",
     href: "https://linkedin.com/in/rodrigovallejosch",
+  },
+  {
+    id: "orcid",
+    label: "ORCID",
+    href: "https://orcid.org/0009-0004-9642-7830",
   },
   {
     id: "email",
