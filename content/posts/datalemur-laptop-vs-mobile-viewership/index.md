@@ -2,7 +2,7 @@
 title: "DataLemur: Laptop vs. Mobile Viewership"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [sql, datalemur, subqueries]
 description: 
 published: true
 ---

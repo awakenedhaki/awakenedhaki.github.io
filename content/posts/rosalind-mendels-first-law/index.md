@@ -2,7 +2,7 @@
 title: "Rosalind: Mendel's First Law"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [python, rosalind, bioinformatics, genetics, probability]
 description: 
 published: false
 ---

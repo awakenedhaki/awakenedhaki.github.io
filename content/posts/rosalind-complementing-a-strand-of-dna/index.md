@@ -2,7 +2,7 @@
 title: "Rosalind: Complementing a Strand of DNA"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [python, rosalind, bioinformatics, dna, strings]
 description:
 published: true
 ---

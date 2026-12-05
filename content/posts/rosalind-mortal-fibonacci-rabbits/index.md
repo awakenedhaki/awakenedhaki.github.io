@@ -2,7 +2,7 @@
 title: "Rosalind: Mortal Fibonacci Rabbits"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [python, rosalind, bioinformatics, population-models, simulation]
 description: 
 published: true
 ---

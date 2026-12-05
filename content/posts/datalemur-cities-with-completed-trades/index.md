@@ -2,7 +2,7 @@
 title: "DataLemur: Cities With Completed Trades"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [sql, datalemur, joins, aggregation]
 description: 
 published: true
 ---

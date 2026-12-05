@@ -2,7 +2,7 @@
 title: "Rosalind: Rabbits and Recurrence Relations"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [python, rosalind, bioinformatics, population-models, recursion]
 description: 
 published: true
 ---

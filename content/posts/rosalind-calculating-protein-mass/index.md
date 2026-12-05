@@ -2,7 +2,7 @@
 title: "Rosalind: Calculating Protein Mass"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [python, rosalind, bioinformatics, protein]
 description: 
 published: true
 ---

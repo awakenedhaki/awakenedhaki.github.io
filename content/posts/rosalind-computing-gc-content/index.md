@@ -2,7 +2,7 @@
 title: "Rosalind: Computing GC Content"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [python, rosalind, bioinformatics, dna, fasta]
 description: 
 published: true
 ---

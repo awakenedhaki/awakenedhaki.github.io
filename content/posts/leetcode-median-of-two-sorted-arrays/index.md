@@ -2,7 +2,7 @@
 title: "LeetCode: Median of Two Sorted Arrays"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [python, leetcode, sorting]
 description: 
 published: true
 ---

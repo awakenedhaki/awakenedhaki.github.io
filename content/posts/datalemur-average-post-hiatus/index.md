@@ -2,7 +2,7 @@
 title: "DataLemur: Average Post Hiatus"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [sql, datalemur, aggregation, dates]
 description: 
 published: true
 ---

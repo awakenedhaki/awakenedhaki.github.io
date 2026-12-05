@@ -2,7 +2,7 @@
 title: "LeetCode: Adding Two Numbers"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [python, leetcode, linked-lists]
 description: 
 published: true
 ---

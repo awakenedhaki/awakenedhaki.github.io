@@ -2,7 +2,7 @@
 title: "DataLemur: Second Day Confirmation"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [sql, datalemur, joins, dates]
 description: 
 published: true
 ---

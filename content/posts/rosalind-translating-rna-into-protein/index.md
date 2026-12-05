@@ -2,7 +2,7 @@
 title: "Rosalind: Translating RNA into Protein"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [python, rosalind, bioinformatics, rna, protein]
 description: 
 published: true
 ---

@@ -2,7 +2,7 @@
 title: "DataLemur: Duplicate Job Listings"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [sql, datalemur, subqueries, aggregation]
 description: 
 published: true
 ---

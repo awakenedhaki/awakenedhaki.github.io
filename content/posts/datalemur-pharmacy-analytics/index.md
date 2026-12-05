@@ -2,7 +2,7 @@
 title: "DataLemur: Pharmacy Analytics"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [sql, datalemur, ctes, aggregation]
 description: 
 published: true
 ---

@@ -2,7 +2,7 @@
 title: "DataLemur: Patient Support Analysis"
 date: "2023-05-16"
 theme: tutorial
-tags: []
+tags: [sql, datalemur, ctes, aggregation]
 description: 
 published: false
 ---

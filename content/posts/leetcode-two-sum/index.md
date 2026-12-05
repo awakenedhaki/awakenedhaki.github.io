@@ -2,7 +2,7 @@
 title: "LeetCode: Two Sum"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [python, leetcode, hash-maps]
 description: 
 published: true
 ---

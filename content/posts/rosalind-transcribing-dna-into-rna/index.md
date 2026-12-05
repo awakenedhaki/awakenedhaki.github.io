@@ -2,7 +2,7 @@
 title: "Rosalind: Transcribing DNA into RNA"
 date: "2023-05-16"
 theme: challenge 
-tags: []
+tags: [python, rosalind, bioinformatics, dna, rna, strings]
 description: 
 published: true
 ---

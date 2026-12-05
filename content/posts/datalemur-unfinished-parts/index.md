@@ -2,7 +2,7 @@
 title: "DataLemur: Unfinished Parts"
 date: "2023-05-16"
 theme: challenge
-tags: []
+tags: [sql, datalemur]
 description: 
 published: true
 ---
