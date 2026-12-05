@@ -100,7 +100,7 @@ def read_fasta(path: Path) -> Mapping[str, str]:
 
 ## Solution #1
 
-</CodeTabs labels={['Python']}>
+<CodeTabs labels={['Python']}>
 
 ```python
 def transpose(sequences: List[str]) -> Generator[str, None, None]:
