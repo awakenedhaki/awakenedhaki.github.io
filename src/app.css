@@ -90,22 +90,22 @@
 	--space-14: 3.5rem;
 
 	/* ---- colour: light -------------------------------------------------
-	   The studio's core tokens: ink on paper. Every pair is checked by
+	   GitHub's light mode (Primer "light default" functional colours), to
+	   match the github-light-default code theme. Every pair is checked by
 	   tests/unit/contrast.test.js (text 4.5:1, hairlines and accent 3:1).
-	   --page and --muted are the design guide's; the tile is a near-white
-	   card on the paper, so code, contents and callouts read as distinct
-	   surfaces. */
-	--page: #F9F6EE;            /* the paper */
-	--tile: #FFFEFB;            /* cards, panels, code, contents */
-	--tappable: #EDE9DD;        /* pressable fills, hover, table heads, inline code */
-	--ink: #24221E;
-	--muted: #676258;
-	--outline: #8C8678;         /* the border of anything pressable (3:1) */
-	--divider: #E0DBCE;         /* hairlines and rules */
-	--accent: var(--ink);       /* light mode is monochrome */
-	--on-accent: #F9F6EE;
-	--highlight: #B07800;       /* amber: reserved for records, unused here */
-	--error: #B3261E;
+	   --outline is Primer's border.emphasis rather than border.default,
+	   because the border of anything pressable must clear 3:1. */
+	--page: #FFFFFF;            /* canvas.default */
+	--tile: #F6F8FA;            /* canvas.subtle: cards, panels, code, contents */
+	--tappable: #EAEEF2;        /* neutral.subtle: pressable fills, hover, table heads, inline code */
+	--ink: #1F2328;             /* fg.default */
+	--muted: #59636E;           /* fg.muted */
+	--outline: #818B98;         /* border.emphasis: the border of anything pressable (3:1) */
+	--divider: #D1D9E0;         /* border.default: hairlines and rules */
+	--accent: #0969DA;          /* fg.accent: links and focus */
+	--on-accent: #FFFFFF;
+	--highlight: #9A6700;       /* attention.fg: reserved for records, unused here */
+	--error: #D1242F;           /* danger.fg */
 
 	/* The blog's own roles, each pointing at a core token. */
 	--selection: color-mix(in srgb, var(--accent) 22%, transparent);

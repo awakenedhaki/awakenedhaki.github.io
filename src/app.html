@@ -7,7 +7,7 @@
 		<!-- Set by the bootstrap below to the page colour, so a phone's browser bar
 		     follows the site's theme. These two values are the --page tokens in
 		     app.css, repeated because this runs before the stylesheet loads. -->
-		<meta name="theme-color" content="#F9F6EE" />
+		<meta name="theme-color" content="#FFFFFF" />
 		<!--
 			Theme bootstrap. This runs BEFORE first paint, so a dark-mode reader never
 			sees a white flash. The `theme` key holds 'system', 'light' or 'dark';
@@ -31,7 +31,7 @@
 				document.documentElement.classList.toggle('dark', dark);
 				document
 					.querySelector('meta[name="theme-color"]')
-					.setAttribute('content', dark ? '#0F111A' : '#F9F6EE');
+					.setAttribute('content', dark ? '#0F111A' : '#FFFFFF');
 			})();
 		</script>
 		%sveltekit.head%
