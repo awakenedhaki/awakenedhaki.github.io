@@ -78,7 +78,7 @@
 
 <details class="menu" bind:open bind:this={root}>
 	<summary class:current>
-		<NavIcon name={icon} />
+		<NavIcon name={icon} size={17} />
 		<span class="name">Topics</span><Chevron />
 	</summary>
 
@@ -107,7 +107,8 @@
 	summary {
 		cursor: pointer;
 		list-style: none; /* hide the default disclosure triangle... */
-		font-size: var(--type-body);
+		font-size: var(--type-body-l);
+		font-weight: 500;
 		color: var(--ink);
 		display: inline-flex;
 		align-items: center;

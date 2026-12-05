@@ -32,7 +32,7 @@
 					<TopicsMenu icon={item.icon} />
 				{:else}
 					<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-						<NavIcon name={item.icon} />
+						<NavIcon name={item.icon} size={17} />
 						<span>{item.label}</span>
 					</a>
 				{/if}
@@ -77,6 +77,7 @@
 		font-size: var(--type-title-l);
 		color: var(--ink);
 		text-decoration: none;
+		white-space: nowrap;
 	}
 	.cursor {
 		color: var(--muted);
@@ -92,7 +93,8 @@
 		align-items: center;
 		min-height: 40px;
 		gap: 0.4rem;
-		font-size: var(--type-body);
+		font-size: var(--type-body-l);
+		font-weight: 500;
 		color: var(--ink);
 		text-decoration: none;
 	}
@@ -118,8 +120,9 @@
 
 	/* Narrow screens: the bar was wider than the viewport (the original cause
 	   of mobile side-scroll). Let nav wrap onto a second row and tighten
-	   spacing instead of overflowing. */
-	@media (max-width: 640px) {
+	   spacing instead of overflowing. 760px is where the one-row bar (name
+	   plus 16px nav labels) stops fitting. */
+	@media (max-width: 760px) {
 		.bar {
 			flex-wrap: wrap;
 			row-gap: 0.35rem;
