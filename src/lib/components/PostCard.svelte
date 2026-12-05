@@ -32,14 +32,21 @@
 </article>
 
 <style>
+	/* Compact rows: the date line, title and tags sit close together, and
+	   the gap between rows comes from the padding alone. */
 	article {
-		padding-block: 1.4rem;
+		padding-block: 0.85rem;
 		border-bottom: 1px solid var(--divider);
 	}
 
+	p {
+		margin: 0;
+	}
+
 	h3 {
-		margin: 0.3rem 0 0.4rem;
+		margin: 0.15rem 0 0.2rem;
 		font-size: var(--type-title-l);
+		line-height: 1.3;
 	}
 	h3 a {
 		color: var(--ink);
@@ -66,13 +73,12 @@
 	}
 
 	.desc {
-		margin: 0;
 		color: var(--muted);
 		max-width: var(--measure);
 	}
 
 	.tags {
-		margin-top: 0.5rem;
+		margin-top: 0.2rem;
 		display: flex;
 		gap: 0.7rem;
 		flex-wrap: wrap;
