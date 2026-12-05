@@ -2,24 +2,15 @@
 	/**
 	 * Home page.
 	 *
-	 * The hero is the site's signature: a small residual plot (points, a fitted
-	 * line, and the vertical residual segments) — what's left over once the
-	 * model has had its say. It is static: points in ink, residuals as muted
-	 * dashes, axes as dividers, and the fitted line in the accent, because the
-	 * model is the one live element.
+	 * The hero pairs the intro copy with the site mark (the hex logo), drawn
+	 * large. It is decorative, so it is hidden from assistive tech.
 	 */
 	import { site, themes } from '$lib/site.js';
 	import { posts } from '$lib/posts.js';
 	import PostCard from '$lib/components/PostCard.svelte';
 	import SocialLinks from '$lib/components/SocialLinks.svelte';
+	import HexLogo from '$lib/components/HexLogo.svelte';
 
-	// Plot data: (x, y) points and their fitted values on the line y = 20 + 0.5x.
-	// Residual segments connect each observed point to its fitted value.
-	const pts = [
-		{ x: 30, y: 118 }, { x: 75, y: 82 }, { x: 120, y: 96 },
-		{ x: 165, y: 55 }, { x: 210, y: 68 }, { x: 255, y: 30 }
-	];
-	const fit = (x) => 130 - 0.38 * x; // the "model": a simple downward trend
 	const recent = posts.slice(0, 3);
 </script>
 
@@ -45,22 +36,9 @@
 		</p>
 	</div>
 
-	<!-- the residual plot: decorative, so hidden from assistive tech -->
-	<svg class="plot" viewBox="0 0 290 160" aria-hidden="true">
-		<!-- axes -->
-		<line x1="10" y1="150" x2="285" y2="150" class="axis" />
-		<line x1="10" y1="150" x2="10" y2="5" class="axis" />
-		<!-- residual segments: observed point -> fitted value -->
-		{#each pts as p}
-			<line x1={p.x} y1={p.y} x2={p.x} y2={fit(p.x)} class="residual" />
-		{/each}
-		<!-- fitted line -->
-		<line x1="20" y1={fit(20)} x2="270" y2={fit(270)} class="fitline" />
-		<!-- observed points -->
-		{#each pts as p}
-			<circle cx={p.x} cy={p.y} r="4.5" class="point" />
-		{/each}
-	</svg>
+	<div class="logo">
+		<HexLogo size={200} />
+	</div>
 </section>
 
 <section>
@@ -105,27 +83,9 @@
 		text-decoration-line: underline;
 	}
 
-	/* --- the plot ---------------------------------------------------------- */
-	.plot {
-		width: 100%;
-		max-width: 22rem;
+	/* --- the logo ---------------------------------------------------------- */
+	.logo {
 		justify-self: end;
-	}
-	.axis {
-		stroke: var(--divider);
-		stroke-width: 1.5;
-	}
-	.point {
-		fill: var(--ink);
-	}
-	.residual {
-		stroke: var(--muted);
-		stroke-width: 1.5;
-		stroke-dasharray: 3 3;
-	}
-	.fitline {
-		stroke: var(--accent);
-		stroke-width: 2;
 	}
 
 	.section-title {
@@ -141,9 +101,8 @@
 		.hero {
 			grid-template-columns: 1fr;
 		}
-		.plot {
+		.logo {
 			justify-self: start;
-			max-width: 18rem;
 		}
 	}
 </style>
