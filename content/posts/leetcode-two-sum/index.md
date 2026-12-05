@@ -13,8 +13,6 @@ published: true
   import Figure from '$lib/components/Figure.svelte';
 </script>
 
-Opening paragraph: what this post answers, and for whom.
-
 ## Solution #1
 
 <CodeTabs labels={['Python']}>
