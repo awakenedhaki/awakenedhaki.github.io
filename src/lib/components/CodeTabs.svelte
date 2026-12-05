@@ -263,11 +263,6 @@
 		display: none;
 	}
 
-	/* The tab itself names the language, so drop the per-block corner chip. */
-	.body :global(.code-block)::after {
-		display: none;
-	}
-
 	/* Last, so it wins over the transitions above: under reduced motion they
 	   are off, not merely shortened (the global rule in app.css only
 	   shortens). */

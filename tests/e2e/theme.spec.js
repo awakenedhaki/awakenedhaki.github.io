@@ -25,7 +25,7 @@ test('no stored choice and a dark OS: dark on first paint', async ({ page }) => 
 	});
 	await page.goto('/');
 	expect(await page.evaluate(() => window.__darkAtParse)).toBe(true);
-	expect((await themeColor(page)).toUpperCase()).toBe('#0F111A');
+	expect((await themeColor(page)).toUpperCase()).toBe('#05060E');
 	await expect(summary(page)).toHaveAttribute('aria-label', 'Theme: System');
 });
 

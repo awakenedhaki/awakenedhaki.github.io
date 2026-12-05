@@ -1,8 +1,8 @@
 /* ==========================================================================
    Global stylesheet
    --------------------------------------------------------------------------
-   The awakenedhaki studio look: ink on paper in light mode, Material Ocean
-   in dark mode, flat and quiet. One system font family throughout. Every
+   The awakenedhaki studio look: ink on paper in light mode, GitHub light by day,
+   the owner's Neovim (tokyonight night) by night, flat and quiet. One system font family throughout. Every
    colour is a token in the two blocks below (light in :root, dark in
    html.dark); components never branch on the mode.
    ========================================================================== */
@@ -26,15 +26,13 @@
 	   weight and size contrast. Reproducing that means dropping IBM Plex
 	   Serif from headings, not just swapping the body face.
 
-	   This stack is the native UI font of whatever machine is reading: San
-	   Francisco on Apple, Segoe UI on Windows, Roboto on Android. Two
-	   consequences worth knowing. Upside: nothing is downloaded, so there is
-	   no font request, no FOUT, and four @fontsource packages leave the
-	   dependency list. Downside: the blog will not look byte-identical across
-	   operating systems — that is inherent to a system stack and is the
-	   trade FixIt already makes. */
+	   Aptos, Microsoft's default font since 2023, where the reader has it
+	   installed (Windows 11 and Microsoft 365 on any platform). It is not
+	   served from here: Microsoft licenses it for Office documents, not for
+	   embedding in websites. Everyone else gets their system's UI font
+	   (San Francisco, Segoe UI, Roboto), so nothing is downloaded either way. */
 	--font-body:
-		system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC',
+		Aptos, system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC',
 		'Microsoft YaHei UI', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
 		'Fira Sans', 'Droid Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	--font-display: var(--font-body);  /* FixIt: header_title_font_family */
@@ -154,30 +152,33 @@ html.dark {
 	color-scheme: dark;
 
 	/* ---- colour: dark --------------------------------------------------
-	   Material Ocean, as in the studio's apps and the code blocks: its
-	   editor background as the page, its inset surface (#1A1C25) as the
-	   tile, its foreground as ink, its secondary grey as muted, its
-	   selection blue for outlines, and cyan for the one current thing. */
-	--page: #0F111A;
-	--tile: #1A1C25;
-	--tappable: #232634;
-	--ink: #BABED8;
-	--muted: #8F93A2;
-	--outline: #717CB4;
-	--divider: #2B2E3B;
-	--accent: #84FFFF;
-	--on-accent: #0F111A;
-	--highlight: #FFCB6B;
-	--error: #F07178;
+	   The owner's Neovim: tokyonight.nvim's "night" palette on the
+	   #05060e background set in init.lua. Page is that editor background,
+	   the tile is the palette's bg_dark1, tappable fills are its
+	   bg_highlight (the cursor line), ink and muted are fg and fg_dark, and
+	   the accent is its blue. --outline is dark5, the palette's lightest
+	   grey, because tokyonight's border greys fall under 3:1 here. */
+	--page: #05060E;            /* init.lua's Normal background */
+	--tile: #0C0E14;            /* bg_dark1 */
+	--tappable: #292E42;        /* bg_highlight */
+	--ink: #C0CAF5;             /* fg */
+	--muted: #A9B1D6;           /* fg_dark */
+	--outline: #737AA2;         /* dark5 */
+	--divider: #3B4261;         /* fg_gutter */
+	--accent: #7AA2F7;          /* blue */
+	--on-accent: #05060E;
+	--highlight: #E0AF68;       /* yellow */
+	--error: #F7768E;           /* red */
 
 	--scrim: rgb(0 0 0 / 0.55);
 
-	--cat-1: #5D8FF5;
-	--cat-2: #E36E48;
-	--cat-3: #B070DC;
-	--cat-4: #6BA12C;
-	--cat-5: #00A3C4;
-	--cat-6: #BC8700;
+	/* tokyonight blue, orange, magenta, green, cyan, yellow */
+	--cat-1: #7AA2F7;
+	--cat-2: #FF9E64;
+	--cat-3: #BB9AF7;
+	--cat-4: #9ECE6A;
+	--cat-5: #7DCFFF;
+	--cat-6: #E0AF68;
 	/* faint to strong is dark to light on the dark tile */
 	--seq-1: #4C80CD;
 	--seq-2: #6196E4;
@@ -309,11 +310,11 @@ a:hover {
 	margin: 0;
 	padding: var(--space-4);
 	border: 1px solid var(--divider);
-	border-radius: var(--radius-card);
+	border-radius: 0 0 var(--radius-card) var(--radius-card); /* the ribbon has the top */
 	overflow-x: auto;
 	font-family: var(--font-mono);
 	font-size: var(--type-body);
-	line-height: 1.6;
+	line-height: 1.5;
 	tab-size: 2;
 	/* The studio tile in both modes, overriding the background Shiki bakes
 	   into its themes. Token colours still come from Shiki (with the
@@ -321,36 +322,36 @@ a:hover {
 	background: var(--tile) !important;
 }
 
-/* the language chip in the top-right corner, read from data-language */
-.code-block::after {
-	content: attr(data-language);
-	position: absolute;
-	top: 0.45rem;
-	right: 0.7rem;
-	font-family: var(--font-mono);
-	font-size: var(--type-label);
+/* ---- language ribbon --------------------------------------------------------
+   A strip across the top of every block naming its language, read from
+   data-label (set in mdsvex.config.js). It sits in the flow above the code,
+   sharing the block's border, so it never covers a line. Its height fits the
+   40px copy button, which lives at its right end. */
+.code-block::before {
+	content: attr(data-label);
+	display: block;
+	height: 2.75rem;
+	padding: 0 calc(var(--space-2) + 40px + var(--space-2)) 0 var(--space-4);
+	line-height: 2.75rem;
+	font-family: var(--font-body);
+	font-size: var(--type-label-l);
 	font-weight: 600;
-	letter-spacing: var(--tracking-label);
-	text-transform: uppercase;
-	color: var(--muted);
-	pointer-events: none;
-}
-/* With the copy button showing, the chip moves left to make room for it. */
-.code-block:has(> .copy:not([hidden]))::after {
-	right: calc(var(--space-1) + 40px + var(--space-2));
-	top: 0.7rem;
+	letter-spacing: var(--tracking-label-l);
+	color: var(--ink);
+	background: var(--tappable);
+	border: 1px solid var(--divider);
+	border-bottom: none;
+	border-radius: var(--radius-card) var(--radius-card) 0 0;
 }
 
 /* ---- copy button (lib/copy-code.js) ----------------------------------------
-   An icon button in the block's top-right corner, on the tile colour so it
-   masks any code beneath it. With a mouse it appears on hover or keyboard
-   focus, as on GitHub, so it is not parked over every block's first line;
-   on touch screens it is always shown. A tick replaces the icon for a
-   moment after copying (the status line announces it). */
+   An icon button at the right end of the ribbon, so it is always in view and
+   never over the code. A tick replaces the icon for a moment after copying
+   (the status line announces it). */
 .code-block > .copy {
 	position: absolute;
-	top: var(--space-1);
-	right: var(--space-1);
+	top: calc((2.75rem - 40px) / 2);
+	right: var(--space-2);
 	display: grid;
 	place-items: center;
 	width: 40px;
@@ -358,16 +359,16 @@ a:hover {
 	padding: 0;
 	border: none;
 	border-radius: 50%;
-	background: var(--tile);
+	background: transparent;
 	color: var(--muted);
 	cursor: pointer;
-	transition: opacity 150ms ease-out, background-color 120ms ease, color 120ms ease;
+	transition: background-color 120ms ease, color 120ms ease;
 }
 .code-block > .copy[hidden] {
 	display: none;
 }
 .code-block > .copy:hover {
-	background: var(--tappable);
+	background: var(--tile);
 	color: var(--ink);
 }
 .code-block > .copy svg {
@@ -380,21 +381,6 @@ a:hover {
 }
 .code-block > .copy[data-copied] .icon-done {
 	display: block;
-}
-@media (hover: hover) {
-	.code-block > .copy {
-		opacity: 0;
-	}
-	.code-block:hover > .copy,
-	.code-block > .copy:focus-visible,
-	.code-block > .copy[data-copied] {
-		opacity: 1;
-	}
-	/* The chip only needs to make room while the button shows. */
-	.code-block:not(:hover):not(:focus-within)::after {
-		right: 0.7rem;
-		top: 0.45rem;
-	}
 }
 
 /* ---- line numbers ------------------------------------------------------------
@@ -468,11 +454,8 @@ html.dark .shiki span {
    ========================================================================== */
 .prose {
 	max-width: 100%;
-	/* Deviation from FixIt, flagged: its global line-height is 1.5, which is
-	   correct for UI chrome but tight for long technical prose — and tight
-	   leading was part of the claustrophobia you flagged. Article body only;
-	   the rest of the site stays at FixIt's 1.5. Set to inherit for parity. */
-	line-height: 1.7;
+	/* The site's 1.5 throughout: 1.7 left articles feeling loose. */
+	line-height: var(--line-height);
 }
 
 /* In-article links are ink and underlined, in both modes: the underline

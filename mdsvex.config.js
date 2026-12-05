@@ -4,6 +4,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import GithubSlugger from 'github-slugger';
 import { bundledThemes, createHighlighter } from 'shiki';
+import { tokyonightNvim } from './shiki-tokyonight.js';
 
 /*
  * Build-time table of contents
@@ -153,22 +154,21 @@ function remarkCollectHeadings() {
  * re-highlighting and no flicker.
  */
 
-// Themes: Material Ocean at night, as in the studio's apps; GitHub's light
-// default by day. Both sit on the --tile surface (see app.css), not on the
-// background each theme ships with.
-const DARK_THEME = 'material-theme-ocean';
+// Themes: the owner's Neovim colours at night (tokyonight night, see
+// shiki-tokyonight.js); GitHub's light default by day. Both sit on the
+// --tile surface (see app.css), not on the background each theme ships with.
+const DARK_THEME = tokyonightNvim.name;
 const LIGHT_THEME = 'github-light-default';
 
 /*
- * Colour overrides, measured on the studio tiles. Each theme's comment
- * colour is too faint to read on the tile (2.04:1 dark, 4.40:1 light), so
- * comments take the site's --muted token, and Material Ocean's deepest JSON
- * key colour (3.73:1) takes the theme's own foreground. A var() is written
- * straight into the style Shiki emits, so comments follow the token.
+ * Colour overrides, measured on the light tile. github-light-default's
+ * comment colour is too faint to read there (4.40:1), so comments take the
+ * site's --muted token. A var() is written straight into the style Shiki
+ * emits, so comments follow the token. The dark theme needs none: its
+ * comment colour is chosen for the tile in shiki-tokyonight.js.
  * contrast.test.js checks every colour in the built pages against the tile.
  */
 const COLOR_REPLACEMENTS = {
-	[DARK_THEME]: { '#464b5d': 'var(--muted)', '#916b53': '#babed8' },
 	[LIGHT_THEME]: { '#6e7781': 'var(--muted)' }
 };
 
@@ -190,6 +190,19 @@ async function lightTheme() {
 // fallback for unlabelled or unknown fences.
 const LANGUAGES = ['python', 'r', 'sql', 'bash', 'javascript', 'json', 'julia', 'yaml', 'text'];
 
+// How each language is named in the ribbon across the top of its block.
+const LANGUAGE_NAMES = {
+	python: 'Python',
+	r: 'R',
+	sql: 'SQL',
+	bash: 'Bash',
+	javascript: 'JavaScript',
+	json: 'JSON',
+	julia: 'Julia',
+	yaml: 'YAML',
+	text: 'Text'
+};
+
 // One per code block; lib/copy-code.js handles every click with one listener.
 // Both icons are drawn; CSS shows the tick for a moment after a copy.
 const COPY_BUTTON =
@@ -206,7 +219,7 @@ let highlighterPromise;
 async function getHighlighter() {
 	if (!highlighterPromise) {
 		highlighterPromise = lightTheme().then((light) =>
-			createHighlighter({ themes: [light, DARK_THEME], langs: LANGUAGES })
+			createHighlighter({ themes: [light, tokyonightNvim], langs: LANGUAGES })
 		);
 	}
 	return highlighterPromise;
@@ -281,12 +294,13 @@ const config = defineConfig({
 			// the largest number, so a 120-line block gets three digits.
 			const digits = String(code.split('\n').length).length;
 
-			// The wrapper div lets CSS render a language chip (via attr()) on every
-			// block, and lets <CodeTabs> discover its child blocks and their labels.
+			// The wrapper div lets CSS draw the language ribbon (via attr()) on
+			// every block, and lets <CodeTabs> discover its child blocks and their
+			// labels.
 			// The copy button is `hidden` until lib/copy-code.js is running, so a
 			// reader without JavaScript never sees a button that does nothing.
 			return (
-				`<div class="code-block" data-language="${safeLang}" style="--line-digits: ${digits}">` +
+				`<div class="code-block" data-language="${safeLang}" data-label="${LANGUAGE_NAMES[safeLang] ?? safeLang}" style="--line-digits: ${digits}">` +
 				`{@html \`${escapeForSvelte(html)}\`}` +
 				COPY_BUTTON +
 				`</div>`
