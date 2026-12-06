@@ -124,6 +124,25 @@
 		stroke-linecap: butt;
 	}
 
+	/* The same for svglite (ggplot2), whose stripped block gave every line
+	   and shape `fill: none` and a black stroke. Without it a geom_line
+	   polyline fills in solid black, and black axis lines, which svglite
+	   writes no colour for, vanish. Inline styles still win. */
+	.svg-host :global(.svglite :is(line, polyline, polygon, path, rect, circle)) {
+		fill: none;
+		stroke: var(--ink);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-miterlimit: 10;
+	}
+	.svg-host :global(.svglite text) {
+		white-space: pre;
+	}
+	.svg-host :global(.svglite g.glyphgroup path) {
+		fill: inherit;
+		stroke: none;
+	}
+
 	/* The inlined SVG kept its viewBox but lost its fixed size, so it scales
 	   fluidly to the prose column — sharp at any width and pixel density. */
 	.svg-host :global(svg) {

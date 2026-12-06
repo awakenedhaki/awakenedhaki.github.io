@@ -196,6 +196,15 @@ styles first, so both devices behave the same.
 
 ### Export recipe
 
+The house style, taken from the archive's figures, is in `figure-themes/`:
+`blog.mplstyle` and `blog_theme.py` for matplotlib, `theme_blog.R` for
+ggplot2. Both emit only colours the pipeline remaps, and both save SVGs at
+the archive's widths (7 in for one panel, 9.5 in for two or three) so text
+lands at the same size whichever library drew the figure. In R, draw ink in
+`#333333`, not `#000000`: svglite writes no colour for black strokes.
+
+The bare minimum, without the themes:
+
 **Python**
 
 ```python
