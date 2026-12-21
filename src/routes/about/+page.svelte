@@ -1,5 +1,8 @@
 <script>
-	import { site, themes } from '$lib/site.js';
+	import { site } from '$lib/site.js';
+	import { categoryCounts } from '$lib/posts.js';
+
+	const top = categoryCounts().slice(0, 8);
 </script>
 
 <svelte:head>
@@ -8,10 +11,11 @@
 
 <article class="prose">
 	<p class="meta"><span aria-hidden="true">#</span> about the author</p>
-	<h1>Hello, I'm {site.handle}.</h1>
+	<h1>Hello, I'm {site.author}.</h1>
 
 	<p>
-		The handle is a One Piece reference — <em>haki</em> is the ability to sense
+		Online I go by <strong>{site.handle}</strong>. The handle is a One Piece
+		reference — <em>haki</em> is the ability to sense
 		what isn't visible on the surface, which felt about right for someone whose
 		job is finding signal in noisy data. I'm a data scientist who believes
 		researchers deserve better tooling — and clearer explanations of the
@@ -28,10 +32,13 @@
 
 	<h2>What you'll find here</h2>
 	<ul>
-		{#each themes as t}
-			<li><a href={`/topics/${t.id}/`}>{t.label}</a></li>
+		<li><a href="/projects/">Projects</a>: games, simulations and analyses, written up part by part.</li>
+		<li><a href="/visualizations/">Visualizations</a>: charts, including TidyTuesday, with their code.</li>
+		{#each top as c}
+			<li><a href={`/categories/${c.slug}/`}>{c.name}</a> ({c.count})</li>
 		{/each}
 	</ul>
+	<p><a href="/categories/">All categories →</a></p>
 
 	<h2>Get in touch</h2>
 	<p>

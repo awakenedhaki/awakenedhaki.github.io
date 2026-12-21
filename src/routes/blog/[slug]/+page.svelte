@@ -11,8 +11,8 @@
 	 * and a previous/next pager at the foot, before the share row.
 	 */
 	import { page } from '$app/state';
-	import { themeLabel, site } from '$lib/site.js';
-	import { formatDate } from '$lib/posts.js';
+	import { site } from '$lib/site.js';
+	import { posts, categorySlug, formatDate } from '$lib/posts.js';
 	import ShareLinks from '$lib/components/ShareLinks.svelte';
 	import SeriesNav from '$lib/components/SeriesNav.svelte';
 	import Toc from '$lib/components/Toc.svelte';
@@ -25,6 +25,12 @@
 	// Frontmatter + slug: what SeriesNav and the share links need.
 	const path = $derived(`/blog/${page.params.slug}/`);
 	const postRef = $derived({ ...meta, slug: page.params.slug });
+
+	// Categories as the listings read them (a `theme`-only post falls back to
+	// its label); a draft in dev is in no listing, so use its own field.
+	const categories = $derived(
+		posts.find((p) => p.slug === page.params.slug)?.categories ?? [meta.categories ?? []].flat()
+	);
 
 	/*
 	 * Headings are extracted from the Markdown tree at build time and travel
@@ -56,8 +62,9 @@
 	<article class="prose">
 		<header>
 			<p class="meta">
-				<span aria-hidden="true">#</span> {formatDate(meta.date)} · filed under
-				<a class="topic" href={`/topics/${meta.theme}/`}>{themeLabel(meta.theme)}</a>
+				<span aria-hidden="true">#</span> {formatDate(meta.date)}{#if categories.length}
+					· filed under
+					{#each categories as name, i}{i ? ', ' : ''}<a class="topic" href={`/categories/${categorySlug(name)}/`}>{name}</a>{/each}{/if}
 			</p>
 			<h1>{meta.title}</h1>
 			{#if meta.description}

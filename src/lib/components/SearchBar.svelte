@@ -29,7 +29,6 @@
 	import { goto } from '$app/navigation';
 	import { search, loadIndex, searchIndex } from '$lib/search.svelte.js';
 	import { searchState } from '$lib/search-state.svelte.js';
-	import { themeLabel } from '$lib/site.js';
 	import { formatDate } from '$lib/posts.js';
 
 	let query = $state('');
@@ -158,7 +157,7 @@
 						<li>
 							<a href={`/blog/${result.slug}/`} onclick={hide}>
 								<span class="title">{result.title}</span>
-								<span class="meta">{themeLabel(result.theme)} · {formatDate(result.date)}</span>
+								<span class="meta">{#if result.categories?.length}{result.categories[0]} · {/if}{formatDate(result.date)}</span>
 							</a>
 						</li>
 					{/each}

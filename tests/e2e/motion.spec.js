@@ -4,7 +4,7 @@
  */
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/blog', '/blog/iris-quick-eda', '/topics', '/tags', '/archive', '/no-such-page'];
+const PAGES = ['/', '/blog', '/blog/iris-quick-eda', '/projects', '/visualizations', '/categories', '/tags', '/archive', '/no-such-page'];
 
 test.use({ reducedMotion: 'no-preference' });
 

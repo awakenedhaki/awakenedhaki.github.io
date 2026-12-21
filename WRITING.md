@@ -77,8 +77,7 @@ npm run status
 Flags the things that fail late and confusingly:
 
 - missing `description` (used in listings, meta tags, and social cards)
-- a `theme` outside the controlled vocabulary in `site.js`
-- a `series` with no matching definition
+- no `categories` (and no older `theme` to fall back on)
 - duplicate slugs
 - **unquoted dates** — `date: 2026-05-25` is a YAML *timestamp* and arrives as a
   JavaScript `Date`; `date: "2026-05-25"` arrives as a string. Both are handled,

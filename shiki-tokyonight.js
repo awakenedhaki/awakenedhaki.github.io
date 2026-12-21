@@ -35,16 +35,17 @@
  * shows it blue1), and every flow keyword, `return` included, takes the
  * conditional magenta.
  *
- * One deliberate change: comments are tokyonight's dark5 (#737aa2) rather
- * than its comment grey (#565f89), which is 3.3:1 on the code tile, under
- * the 4.5:1 the site holds all text to (tests/unit/contrast.test.js).
+ * One deliberate change: comments are a lifted dark5 (#8188b0) rather than
+ * tokyonight's comment grey (#565f89), which is under the 4.5:1 the site
+ * holds all text to on the code tile (tests/unit/contrast.test.js). dark5
+ * itself (#737aa2) passed on the old #0c0e14 tile but not on #1c2023.
  */
 
 const c = {
 	bg: '#05060e', // init.lua's override
 	fg: '#c0caf5',
 	fg_dark: '#a9b1d6',
-	comment: '#737aa2', // dark5; see above
+	comment: '#8188b0', // dark5, lifted; see above
 	blue: '#7aa2f7',
 	blue1: '#2ac3de',
 	blue1_80: '#239db4', // Util.blend_bg(blue1, 0.8) on #05060e

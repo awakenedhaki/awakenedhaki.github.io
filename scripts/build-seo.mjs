@@ -17,26 +17,25 @@ const url = site.match(/url:\s*"([^"]+)"/)?.[1]?.replace(/\/$/, '') ?? 'https://
 
 const posts = JSON.parse(await readFile('src/lib/posts.data.json', 'utf8'));
 
-// Static routes, plus one entry per post and per taxonomy term.
-const themes = [...new Set(posts.map((p) => p.theme).filter(Boolean))];
+// Static routes, plus one entry per post and per taxonomy term. Category
+// URLs use the same slugs as lib/posts.js (github-slugger).
+const { slug } = await import('github-slugger');
+const categories = [...new Set(posts.flatMap((p) => p.categories ?? []).map((c) => slug(c)))];
 const tags = [...new Set(posts.flatMap((p) => p.tags ?? []))];
-// Only series registered in site.js get a page; a post naming any other id
-// would otherwise put a 404 in the sitemap.
-const { series: registered } = await import('../src/lib/site.js');
-const known = new Set(registered.map((s) => s.id));
-const seriesIds = [...new Set(posts.map((p) => p.series).filter((id) => known.has(id)))];
+const projectIds = [...new Set(posts.map((p) => p.series).filter(Boolean))];
 
 const routes = [
 	{ loc: '/', priority: '1.0' },
 	{ loc: '/blog/', priority: '0.9' },
 	{ loc: '/about/', priority: '0.6' },
-	{ loc: '/topics/', priority: '0.7' },
-	{ loc: '/series/', priority: '0.7' },
+	{ loc: '/projects/', priority: '0.8' },
+	{ loc: '/visualizations/', priority: '0.8' },
+	{ loc: '/categories/', priority: '0.6' },
 	{ loc: '/tags/', priority: '0.6' },
 	{ loc: '/archive/', priority: '0.6' },
 	...posts.map((p) => ({ loc: `/blog/${p.slug}/`, lastmod: p.date, priority: '0.8' })),
-	...themes.map((t) => ({ loc: `/topics/${t}/`, priority: '0.5' })),
-	...seriesIds.map((s) => ({ loc: `/series/${s}/`, priority: '0.5' })),
+	...categories.map((c) => ({ loc: `/categories/${c}/`, priority: '0.5' })),
+	...projectIds.map((s) => ({ loc: `/projects/${s}/`, priority: '0.6' })),
 	...tags.map((t) => ({ loc: `/tags/${t}/`, priority: '0.4' }))
 ];
 

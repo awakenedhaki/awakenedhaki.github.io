@@ -20,6 +20,7 @@
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { listPosts } from './posts.mjs';
+import { legacyThemes } from '../src/lib/site.js';
 
 const POSTS_DIR = 'src/posts';
 const OUT = 'static/search-index.json';
@@ -29,17 +30,53 @@ function frontmatter(raw) {
 	const block = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
 	if (!block) return {};
 	const out = {};
+	let list = null; // the key whose YAML block list ("  - item") is open
 	for (const line of block[1].split(/\r?\n/)) {
+		const item = line.match(/^\s+-\s+(.*)$/);
+		if (item && list) {
+			out[list].push(unquote(item[1]));
+			continue;
+		}
+		list = null;
 		const m = line.match(/^([a-z_]+):\s*(.*)$/);
 		if (!m) continue;
-		let value = m[2].trim().replace(/^["']|["']$/g, '');
+		let value = unquote(m[2]);
 		// tags: [a, b, c]
 		if (/^\[.*\]$/.test(value)) {
-			value = value.slice(1, -1).split(',').map((t) => t.trim()).filter(Boolean);
+			value = value.slice(1, -1).split(',').map(unquote).filter(Boolean);
+		} else if (value === '') {
+			// tags:
+			//   - a
+			value = [];
+			list = m[1];
 		}
 		out[m[1]] = value;
 	}
 	return out;
+}
+
+function unquote(text) {
+	return text.trim().replace(/^["']|["']$/g, '');
+}
+
+/**
+ * A post's categories: its own `categories` (a list, or one name), or else
+ * the label of its older `theme`. Duplicates differing only in case are
+ * dropped; the first spelling wins.
+ */
+function categoriesOf(fm) {
+	const own = Array.isArray(fm.categories) ? fm.categories : fm.categories ? [fm.categories] : [];
+	const names = own.length ? own : fm.theme ? [legacyThemes[fm.theme] ?? fm.theme] : [];
+	const seen = new Set();
+	return names.filter((name) => {
+		const key = name.toLowerCase();
+		return name && !seen.has(key) && seen.add(key);
+	});
+}
+
+/** The file of the first <Figure> in a post: its card thumbnail. */
+function firstFigure(raw) {
+	return raw.match(/<Figure\b[^>]*?\bsrc=["']([^"']+)["']/)?.[1] ?? null;
 }
 
 /** Reduce raw Markdown to plain searchable text. Code inside fences is KEPT —
@@ -72,11 +109,11 @@ for (const { slug, file } of posts) {
 		slug,
 		title: fm.title ?? slug,
 		date: String(fm.date ?? ''),
-		theme: fm.theme ?? '',
+		categories: categoriesOf(fm),
 		description: fm.description ?? '',
 		_title: (fm.title ?? '').toLowerCase(),
 		_tags: (Array.isArray(fm.tags) ? fm.tags : []).map((t) => t.toLowerCase()),
-		_theme: (fm.theme ?? '').toLowerCase(),
+		_categories: categoriesOf(fm).map((c) => c.toLowerCase()),
 		_description: (fm.description ?? '').toLowerCase(),
 		_body: toPlainText(raw)
 	});
@@ -103,7 +140,7 @@ await writeFile(OUT, JSON.stringify(index));
  * blog/[slug]/+page.js, which is what makes the per-post code splitting real
  * rather than nominal.
  */
-const listing = index.map(({ _title, _tags, _theme, _description, _body, ...rest }) => rest);
+const listing = index.map(({ _title, _tags, _categories, _description, _body, ...rest }) => rest);
 
 // Re-read the full frontmatter for listing fields the search index drops.
 const full = [];
@@ -115,10 +152,14 @@ for (const { slug, file } of posts) {
 		slug,
 		title: fm.title ?? slug,
 		date: String(fm.date ?? ''),
-		theme: fm.theme ?? '',
+		categories: categoriesOf(fm),
 		tags: Array.isArray(fm.tags) ? fm.tags : [],
 		description: fm.description ?? '',
+		...(firstFigure(raw) ? { figure: firstFigure(raw) } : {}),
 		...(fm.series ? { series: fm.series, part: Number(fm.part ?? 1) } : {}),
+		...(fm.project ? { project: fm.project } : {}),
+		...(fm.demo ? { demo: fm.demo } : {}),
+		...(fm.code ? { code: fm.code } : {}),
 		...(fm.toc === 'false' ? { toc: false } : {})
 	});
 }

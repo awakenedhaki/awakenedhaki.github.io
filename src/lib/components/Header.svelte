@@ -1,14 +1,14 @@
 <script>
 	/**
-	 * Site header. The wordmark sits on a short baseline rule with tick marks —
-	 * a quiet nod to a chart axis that recurs across the site.
+	 * Site header, after the reference layout: the RV mark and the name in the
+	 * serif, the section links right after it as plain text, and the tools
+	 * (search, and the light · dark · system toggle) pushed to the far end. The current section is in the
+	 * accent with a 2px rule under it.
 	 */
 	import { site } from '$lib/site.js';
-	import ThemeMenu from './ThemeMenu.svelte';
+	import ThemeToggle from './ThemeToggle.svelte';
 	import SearchBar from './SearchBar.svelte';
-	import TopicsMenu from './TopicsMenu.svelte';
 	import HexLogo from './HexLogo.svelte';
-	import NavIcon from './NavIcon.svelte';
 	import { page } from '$app/state';
 
 	// The section the reader is in: the item's own page or anything under it.
@@ -20,121 +20,125 @@
 <header>
 	<div class="wrap bar">
 		<a class="wordmark" href="/">
-			<HexLogo size={28} />
-			<span>{site.name}<span class="cursor" aria-hidden="true">_</span></span>
+			<HexLogo size={26} />
+			<span>{site.name}</span>
 		</a>
 		<nav aria-label="Main">
 			{#each site.nav as item}
-				{#if item.menu === 'browse'}
-					<!-- Data-driven: an item carrying `menu` renders as a dropdown
-					     rather than a plain link. Adding another menu later is a
-					     site.js edit plus one branch, not a rewrite of this file. -->
-					<TopicsMenu icon={item.icon} />
-				{:else}
-					<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-						<NavIcon name={item.icon} size={17} />
-						<span>{item.label}</span>
-					</a>
-				{/if}
+				<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
 			{/each}
-
-			<!-- Dotted rule: navigation on one side, controls on the other. The
-			     two groups do different jobs, and a divider says so faster than
-			     spacing alone. aria-hidden because it is purely visual — the
-			     separation is already implied by the controls' own labels. -->
-			<span class="divider" aria-hidden="true"></span>
-
-			<SearchBar />
-			<ThemeMenu />
 		</nav>
+		<div class="tools">
+			<SearchBar />
+			<ThemeToggle />
+		</div>
 	</div>
 </header>
 
 <style>
 	header {
 		position: sticky;
-		/* Flat: the page colour with a hairline below, always opaque, so the
-		   search scrim never shows through and nothing blurs underneath. */
-		border-bottom: 1px solid var(--divider);
-		background: var(--page);
 		top: 0;
 		z-index: 10;
+		/* Flat: a strip a shade lighter than the page with a hairline below,
+		   always opaque, so the search scrim never shows through. */
+		border-bottom: 1px solid var(--divider);
+		background: var(--tile);
 	}
 
 	.bar {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		padding-block: 0.8rem;
+		gap: var(--space-6);
+		padding-block: 0.75rem;
 	}
 
 	.wordmark {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.55rem;
+		gap: 0.6rem;
 		font-family: var(--font-display);
-		font-weight: 700;
-		font-size: var(--type-title-l);
+		font-weight: 500;
+		font-size: 1.35rem;
+		line-height: 1;
+		letter-spacing: -0.015em;
 		color: var(--ink);
 		text-decoration: none;
 		white-space: nowrap;
 	}
-	.cursor {
-		color: var(--muted);
+	/* Newsreader's tall ascent puts its letters high in a line-height: 1
+	   box, so centring the boxes leaves the name above the mark. Drop it so
+	   the mark centres between the capitals and the lowercase (measured:
+	   within 0.5px at this size). */
+	.wordmark span {
+		position: relative;
+		top: 0.08em;
+	}
+	.wordmark:hover {
+		color: var(--accent);
 	}
 
 	nav {
 		display: flex;
 		align-items: center;
-		gap: 1.1rem;
+		gap: 0.25rem;
 	}
-	nav a {
+	/* Ink text, accent on hover, and for the current section the accent
+	   with a 2px rule along the bottom of the item. */
+	nav > a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 40px;
-		gap: 0.4rem;
+		padding: 0 0.6rem;
+		border-bottom: 2px solid transparent;
+		border-top: 2px solid transparent;
 		font-size: var(--type-body-l);
-		font-weight: 500;
 		color: var(--ink);
 		text-decoration: none;
 	}
-	nav a:hover {
-		text-decoration-line: underline;
+	nav > a:hover {
+		color: var(--accent);
 	}
-	/* The current section: a 2px accent underline under the label. */
-	nav a[aria-current='page'] span {
-		text-decoration: underline 2px var(--accent);
-		text-underline-offset: 0.35em;
-	}
-
-	.divider {
-		align-self: center;
-		width: 0;
-		height: 1.3rem;
-		/* A dotted BORDER rather than a dotted background gradient: borders
-		   render their dots at consistent spacing across browsers and scale
-		   with the user's zoom, which background-image dots do not. */
-		border-left: 2px dotted var(--divider);
-		margin-inline: 0.3rem;
+	nav > a[aria-current='page'] {
+		color: var(--accent);
+		border-bottom-color: var(--accent);
 	}
 
-	/* Narrow screens: the bar was wider than the viewport (the original cause
-	   of mobile side-scroll). Let nav wrap onto a second row and tighten
-	   spacing instead of overflowing. 760px is where the one-row bar (name
-	   plus 16px nav labels) stops fitting. */
+	.tools {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-left: auto;
+	}
+
+	/* Narrow screens: the bar wraps. The name and tools stay on the first
+	   row, the section links take the second. */
 	@media (max-width: 760px) {
 		.bar {
 			flex-wrap: wrap;
-			row-gap: 0.35rem;
-			padding-block: 0.6rem;
+			column-gap: var(--space-3);
+			row-gap: 0.25rem;
+			padding-block: 0.5rem;
 		}
 		nav {
-			flex-wrap: wrap;
-			gap: 0.7rem;
-			margin-left: auto;
+			order: 3;
+			width: 100%;
+			margin-left: -0.6rem;
 		}
-		.divider {
-			display: none;   /* no room for it once the bar wraps */
+		.tools {
+			gap: var(--space-1);
+		}
+	}
+	/* Small phones: a smaller name, so the name and the tools (search and
+	   the three theme toggles) still share the first row. */
+	@media (max-width: 400px) {
+		.wordmark {
+			gap: 0.45rem;
+			font-size: 1.1rem;
+		}
+		.wordmark :global(svg) {
+			width: auto;
+			height: 22px;
 		}
 	}
 </style>

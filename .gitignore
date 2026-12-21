@@ -23,6 +23,7 @@ src.zip
 /src/lib/posts.data.json
 /static/search-index.json
 /static/sitemap.xml
+/static/thumbs
 
 # Working notes: kept locally, not published with the repository.
 /docs

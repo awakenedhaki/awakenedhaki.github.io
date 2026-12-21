@@ -60,7 +60,7 @@ export function search(query) {
 				let tokenScore = 0;
 				if (entry._title.includes(token)) tokenScore += 5;
 				if (entry._tags.some((tag) => tag.includes(token))) tokenScore += 4;
-				if (entry._theme.includes(token)) tokenScore += 3;
+				if (entry._categories?.some((c) => c.includes(token))) tokenScore += 3;
 				if (entry._description.includes(token)) tokenScore += 2;
 				if (entry._body.includes(token)) tokenScore += 1;
 				if (tokenScore === 0) return null; // token matched nowhere -> drop post

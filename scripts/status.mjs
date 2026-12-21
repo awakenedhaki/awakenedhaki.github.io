@@ -6,8 +6,7 @@
  *
  * Checks the things that fail late and confusingly:
  *   - missing or empty `description` (used for listings and meta tags)
- *   - a `theme` that is not in the site's controlled vocabulary
- *   - a series reference with no matching series definition
+ *   - no `categories` (and no older `theme` to fall back on)
  *   - duplicate slugs across the content directory
  *   - unquoted dates (a YAML timestamp rather than a string)
  *   - a <Figure> whose file is not in the post's folder
@@ -21,12 +20,6 @@ import { listPosts } from './posts.mjs';
 
 const CONTENT_DIR = process.env.BLOG_CONTENT_DIR ?? 'content';
 const POSTS_DIR = existsSync(join(CONTENT_DIR, 'posts')) ? join(CONTENT_DIR, 'posts') : 'src/posts';
-
-// Read the controlled vocabularies straight from site.js so this script can
-// never drift out of sync with what the site actually accepts.
-const siteSource = await readFile('src/lib/site.js', 'utf8');
-const themeIds = [...siteSource.matchAll(/id:\s*"([a-z-]+)",\s*\n\s*label:/g)].map((m) => m[1]);
-const seriesIds = [...siteSource.matchAll(/id:\s*"([a-z0-9-]+)",\s*\n\s*title:/g)].map((m) => m[1]);
 
 function frontmatter(raw) {
 	const block = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -49,12 +42,11 @@ for (const { slug, dir, file } of posts) {
 	const problems = [];
 
 	if (!fm.description) problems.push('no description');
-	if (fm.theme && themeIds.length && !themeIds.includes(fm.theme)) {
-		problems.push(`unknown theme "${fm.theme}"`);
-	}
-	if (fm.series && seriesIds.length && !seriesIds.includes(fm.series)) {
-		problems.push(`unknown series "${fm.series}"`);
-	}
+	// Inline (`categories: [a, b]`), one name, or a block list on the lines
+	// below (which this line-by-line reader sees as an empty value).
+	const categorised =
+		/^categories:[ \t]*\r?\n\s+-/m.test(raw) || !['', '[]'].includes((fm.categories ?? '').replace(/\s/g, ''));
+	if (!categorised && !fm.theme) problems.push('no categories');
 	if (fm.date && !/^["']/.test(fm.date)) problems.push('unquoted date (YAML parses it as a Date)');
 	for (const [, attr, name] of raw.matchAll(/\b(src|darkSrc)="([^"]+)"/g)) {
 		if (/\.(svg|png|jpe?g|webp)$/.test(name) && !existsSync(join(dir, name))) {

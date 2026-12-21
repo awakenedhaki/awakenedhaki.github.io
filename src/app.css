@@ -1,10 +1,11 @@
 /* ==========================================================================
    Global stylesheet
    --------------------------------------------------------------------------
-   The awakenedhaki studio look: ink on paper in light mode, GitHub light by day,
-   the owner's Neovim (tokyonight night) by night, flat and quiet. One system font family throughout. Every
-   colour is a token in the two blocks below (light in :root, dark in
-   html.dark); components never branch on the mode.
+   Editorial look (redesign branch): warm paper and a rose accent by day,
+   charcoal and cream by night. Serif headings (Newsreader), a sans body
+   (Public Sans) and mono labels (JetBrains Mono), all self-hosted through
+   @fontsource. Every colour is a token in the two blocks below (light in
+   :root, dark in html.dark); components never branch on the mode.
    ========================================================================== */
 
 /* ==========================================================================
@@ -20,27 +21,15 @@
 	color-scheme: light;
 
 	/* ---- typography ------------------------------------------------------
-	   FixIt sets ONE family for body and headings alike (its
-	   header_title_font_family is derived from global_font_family), which is
-	   why the site reads as it does: there is no serif/sans contrast, only a
-	   weight and size contrast. Reproducing that means dropping IBM Plex
-	   Serif from headings, not just swapping the body face.
-
-	   Aptos, Microsoft's default font since 2023, where the reader has it
-	   installed (Windows 11 and Microsoft 365 on any platform). It is not
-	   served from here: Microsoft licenses it for Office documents, not for
-	   embedding in websites. Everyone else gets their system's UI font
-	   (San Francisco, Segoe UI, Roboto), so nothing is downloaded either way. */
+	   Three families, each with one job: Newsreader sets headings and card
+	   titles, Public Sans the body and interface, JetBrains Mono the kickers,
+	   dates and code. The faces are bundled from @fontsource (imported in
+	   +layout.svelte), so there is no third-party request. */
 	--font-body:
-		Aptos, system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC',
-		'Microsoft YaHei UI', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-		'Fira Sans', 'Droid Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-	--font-display: var(--font-body);  /* FixIt: header_title_font_family */
-
-	/* FixIt: code_font_family. Source Code Pro is named first but not shipped
-	   by the theme, so in practice most readers land on Menlo or Consolas —
-	   which is exactly what your current site renders. Listed verbatim. */
-	--font-mono: 'Source Code Pro', Menlo, Consolas, Monaco, monospace;
+		'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+		'Helvetica Neue', Arial, sans-serif;
+	--font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+	--font-mono: 'JetBrains Mono', Menlo, Consolas, Monaco, monospace;
 
 	--font-size: 1rem;          /* FixIt: global_font_size  = 16px */
 	--line-height: 1.5;         /* FixIt: global_line_height = 1.5rem/16px */
@@ -51,7 +40,7 @@
 	   use them: display, headlines and titles bold; body regular; labels
 	   semibold. Nothing goes under 12px (0.75rem); a test enforces it. */
 	--type-display: 2.75rem;      /* 44px  site name on the home page */
-	--type-headline-l: 2rem;      /* 32px  page and article titles (proposed; not in the studio set) */
+	--type-headline-l: 2.4rem;    /* 38px  page and article titles, in the serif */
 	--type-headline: 1.5rem;      /* 24px  prose h2, section titles */
 	--type-title-l: 1.25rem;      /* 20px  prose h3, card titles (proposed) */
 	--type-title: 1rem;           /* 16px  "Contents", menu and panel titles */
@@ -66,9 +55,10 @@
 	--tracking-label: 0.5px;      /* with text-transform: uppercase */
 
 	/* ---- shape ------------------------------------------------------------ */
-	--radius-tile: 6px;           /* inline code, small tiles */
-	--radius-card: 12px;          /* code blocks, callouts, cards, menus, panels */
-	--radius-pill: 999px;         /* buttons, chips, the search field, selectors */
+	--radius-tile: 3px;           /* inline code, small tiles */
+	--radius-card: 4px;           /* code blocks, callouts, cards, menus, panels */
+	--radius-pill: 4px;           /* buttons, chips, the search field, selectors: squared
+	                                 off for the editorial look, name kept for the components */
 
 	/* ---- spacing: the 4px grid, for component padding and gaps. Prose keeps
 	   its own rhythm in em, since that follows the text size. */
@@ -88,22 +78,19 @@
 	--space-14: 3.5rem;
 
 	/* ---- colour: light -------------------------------------------------
-	   GitHub's light mode (Primer "light default" functional colours), to
-	   match the github-light-default code theme. Every pair is checked by
-	   tests/unit/contrast.test.js (text 4.5:1, hairlines and accent 3:1).
-	   --outline is Primer's border.emphasis rather than border.default,
-	   because the border of anything pressable must clear 3:1. */
-	--page: #FFFFFF;            /* canvas.default */
-	--tile: #F6F8FA;            /* canvas.subtle: cards, panels, code, contents */
-	--tappable: #EAEEF2;        /* neutral.subtle: pressable fills, hover, table heads, inline code */
-	--ink: #1F2328;             /* fg.default */
-	--muted: #59636E;           /* fg.muted */
-	--outline: #818B98;         /* border.emphasis: the border of anything pressable (3:1) */
-	--divider: #D1D9E0;         /* border.default: hairlines and rules */
-	--accent: #0969DA;          /* fg.accent: links and focus */
+	   Warm paper, charcoal ink and a rose accent. Every pair is checked by
+	   tests/unit/contrast.test.js (text 4.5:1, hairlines and accent 3:1). */
+	--page: #F4F1EA;            /* paper */
+	--tile: #FAF8F3;            /* cards, panels, code, contents: a lighter sheet */
+	--tappable: #EAE4D7;        /* pressable fills, hover, table heads, inline code */
+	--ink: #22282B;
+	--muted: #5A5F61;
+	--outline: #8C8270;         /* the border of anything pressable (3:1) */
+	--divider: #DDD5C6;         /* hairlines and rules */
+	--accent: #A8323F;          /* rose: links, kickers, the current page, focus */
 	--on-accent: #FFFFFF;
-	--highlight: #9A6700;       /* attention.fg: reserved for records, unused here */
-	--error: #D1242F;           /* danger.fg */
+	--highlight: #9A6700;       /* reserved for records, unused here */
+	--error: #B42318;
 
 	/* The blog's own roles, each pointing at a core token. */
 	--selection: color-mix(in srgb, var(--accent) 22%, transparent);
@@ -152,35 +139,30 @@ html.dark {
 	color-scheme: dark;
 
 	/* ---- colour: dark --------------------------------------------------
-	   The owner's Neovim: tokyonight.nvim's "night" palette on the
-	   #05060e background set in init.lua. Page is that editor background,
-	   the tile is the palette's bg_dark1, tappable fills are its
-	   bg_highlight (the cursor line), ink and muted are fg and fg_dark, and
-	   the accent is its blue. --outline is dark5, the palette's lightest
-	   grey, because tokyonight's border greys fall under 3:1 here. */
-	--page: #05060E;            /* init.lua's Normal background */
-	--tile: #0C0E14;            /* bg_dark1 */
-	--tappable: #292E42;        /* bg_highlight */
-	--ink: #C0CAF5;             /* fg */
-	--muted: #A9B1D6;           /* fg_dark */
-	--outline: #737AA2;         /* dark5 */
-	--divider: #3B4261;         /* fg_gutter */
-	--accent: #7AA2F7;          /* blue */
-	--on-accent: #05060E;
-	--highlight: #E0AF68;       /* yellow */
-	--error: #F7768E;           /* red */
+	   Charcoal and cream, with the rose lifted to stay readable. */
+	--page: #16191B;
+	--tile: #1C2023;
+	--tappable: #282E31;
+	--ink: #ECE7DC;
+	--muted: #ABA59A;
+	--outline: #757A7C;
+	--divider: #313839;
+	--accent: #D98A82;
+	--on-accent: #1A0F0E;       /* dark text on the light rose (white is about 3:1) */
+	--highlight: #E0AF68;
+	--error: #F28B82;
 
 	--scrim: rgb(0 0 0 / 0.55);
 
 	/* tokyonight blue, orange, magenta, green, cyan, yellow */
-	--cat-1: #7AA2F7;
+	--cat-1: #84AAF8;           /* tokyonight blue, lifted to clear 3:1 at 55% on the tile */
 	--cat-2: #FF9E64;
 	--cat-3: #BB9AF7;
 	--cat-4: #9ECE6A;
 	--cat-5: #7DCFFF;
 	--cat-6: #E0AF68;
 	/* faint to strong is dark to light on the dark tile */
-	--seq-1: #4C80CD;
+	--seq-1: #5387D3;
 	--seq-2: #6196E4;
 	--seq-3: #7DACF3;
 	--seq-4: #9BC3FE;
@@ -221,12 +203,12 @@ body {
 	background: var(--selection);     /* FixIt: selection_color */
 }
 
-/* Headings share the body family; hierarchy comes from weight and size only,
-   which is what gives FixIt its flat, utilitarian look. */
+/* Headings are set in the serif at a medium weight, slightly tightened. */
 h1, h2, h3, h4 {
 	font-family: var(--font-display);
-	font-weight: 700;
-	line-height: 1.25;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
 	color: var(--ink);
 }
 
@@ -252,6 +234,42 @@ a:hover {
 :focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
+}
+
+/* Kickers: small uppercase mono labels above a heading or section. */
+.kicker {
+	margin: 0 0 var(--space-4);
+	font-family: var(--font-mono);
+	font-size: var(--type-label);
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	color: var(--accent);
+}
+
+/* Buttons: a filled primary and an outlined secondary, both squared off. */
+.button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 var(--space-4);
+	border: 1px solid var(--accent);
+	border-radius: var(--radius-card);
+	font-size: var(--type-body-l);
+	font-weight: 500;
+	text-decoration: none;
+	color: var(--accent);
+	background: transparent;
+}
+.button:hover {
+	background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.button.primary {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+.button.primary:hover {
+	background: color-mix(in srgb, var(--accent) 88%, var(--ink));
 }
 
 /* Mono "code comment" rows used for dates, tags and eyebrows. The leading

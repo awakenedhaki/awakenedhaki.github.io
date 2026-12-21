@@ -7,7 +7,7 @@
  * title, alt and placeholder), and the labels and blurbs in site.js.
  */
 import { describe, expect, it } from 'vitest';
-import { site, browseAxes, series, social, themes } from '../../src/lib/site.js';
+import { site, projects, social, legacyThemes } from '../../src/lib/site.js';
 import { read, stripBlocks, stripExpressions, walk } from './helpers.js';
 
 const BANNED_WORDS = [
@@ -42,10 +42,11 @@ function siteText() {
 		site.tagline,
 		site.description,
 		...pick(site.nav, ['label']),
-		...pick(browseAxes, ['label', 'blurb']),
 		...pick(social, ['label']),
-		...pick(themes, ['label', 'blurb']),
-		...pick(series, ['title', 'blurb'])
+		...site.gallery,
+		site.projectCategory,
+		...Object.values(legacyThemes),
+		...pick(projects, ['title', 'blurb'])
 	]
 		.filter((s) => typeof s === 'string')
 		.join('\n');

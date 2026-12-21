@@ -107,7 +107,7 @@ test('the About page has no note addressed to the author', async ({ page }) => {
  * mode. Colour contrast is part of the scan, so it needs the WP1 token
  * values to pass: until then the page and on-accent colours are undefined.
  */
-const PAGES = ['/', '/blog', ARTICLE, '/topics', '/tags', '/archive', '/no-such-page'];
+const PAGES = ['/', '/blog', ARTICLE, '/projects', '/visualizations', '/categories', '/tags', '/archive', '/no-such-page'];
 
 for (const mode of ['light', 'dark']) {
 	for (const path of PAGES) {

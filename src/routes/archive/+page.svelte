@@ -2,7 +2,7 @@
 	/**
 	 * Archive — every published post grouped by year of publication.
 	 *
-	 * This is the fourth browse axis (alongside category, series and tag) and
+	 * This is the browse axis alongside category, project and tag, and
 	 * the only one that is exhaustive: every post appears exactly once, which
 	 * makes it the page to reach for when you know roughly WHEN you wrote
 	 * something but not what you filed it under.
@@ -14,8 +14,7 @@
 	 * offer — acceptable, because /tags exists for exactly that job.
 	 */
 	import { site } from '$lib/site.js';
-	import { postsByYear, formatDate, machineDate } from '$lib/posts.js';
-	import { themeLabel, seriesById } from '$lib/site.js';
+	import { postsByYear, formatDate, machineDate, projectBySeries } from '$lib/posts.js';
 
 	// Computed once at module scope: the post set is fixed at build time.
 	const years = postsByYear();
@@ -46,7 +45,7 @@
 					<time class="meta" datetime={machineDate(post.date)}>{formatDate(post.date)}</time>
 					<a class="title" href={`/blog/${post.slug}/`}>{post.title}</a>
 					<span class="meta filed">
-						{themeLabel(post.theme)}{#if post.series && seriesById(post.series)} · {seriesById(post.series).title}, pt. {post.part}{/if}
+						{(post.categories ?? []).join(', ')}{#if post.series} · {projectBySeries(post.series)?.title}, pt. {post.part}{/if}
 					</span>
 				</li>
 			{/each}

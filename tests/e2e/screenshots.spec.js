@@ -13,7 +13,9 @@ const PAGES = {
 	posts: '/blog',
 	// code tabs, callouts and figures
 	article: '/blog/iris-quick-eda',
-	topics: '/topics',
+	projects: '/projects',
+	visualizations: '/visualizations',
+	categories: '/categories',
 	tags: '/tags',
 	archive: '/archive',
 	missing: '/no-such-page'

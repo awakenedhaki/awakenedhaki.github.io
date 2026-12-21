@@ -1,11 +1,10 @@
 <script>
 	/**
 	 * PostCard — one entry in a post listing.
-	 * The metadata line is set like a code comment (`# date · theme`), and the
-	 * theme/tags link straight into the corresponding /blog filter.
+	 * The metadata line is set like a code comment (`# date · categories`),
+	 * and the categories and tags link to their own listing pages.
 	 */
-	import { themeLabel, seriesById } from '$lib/site.js';
-	import { formatDate } from '$lib/posts.js';
+	import { formatDate, categorySlug, projectBySeries } from '$lib/posts.js';
 
 	let { post } = $props();
 </script>
@@ -13,9 +12,9 @@
 <article>
 	<p class="meta">
 		<span aria-hidden="true">#</span> {formatDate(post.date)} ·
-		<a class="theme" href={`/topics/${post.theme}/`}>{themeLabel(post.theme)}</a>
-		{#if post.series && seriesById(post.series)}
-			· <a class="series" href={`/series/${post.series}/`}>{seriesById(post.series).title}, pt. {post.part}</a>
+		{#each post.categories ?? [] as name, i}{i ? ', ' : ''}<a class="theme" href={`/categories/${categorySlug(name)}/`}>{name}</a>{/each}
+		{#if post.series}
+			· <a class="series" href={`/projects/${post.series}/`}>{projectBySeries(post.series)?.title}, pt. {post.part}</a>
 		{/if}
 	</p>
 	<h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>

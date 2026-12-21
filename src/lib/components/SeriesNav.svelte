@@ -1,14 +1,14 @@
 <script>
 	/**
-	 * SeriesNav — connects the parts of a series on the article page.
+	 * SeriesNav — connects the parts of a project on the article page.
 	 *
 	 * Two placements, one component:
 	 *   position="top"    -> a slim banner under the article header:
 	 *                        "Part 2 of 3 in Penguins, end to end"
-	 *   position="bottom" -> previous/next cards + a link to the series page,
+	 *   position="bottom" -> previous/next cards + a link to the project page,
 	 *                        so finishing one part flows straight into the next.
 	 *
-	 * Renders nothing for posts that aren't in a (registered) series, so the
+	 * Renders nothing for posts that aren't part of a series, so the
 	 * article template can include it unconditionally.
 	 *
 	 * Props: `post` — an object with at least { slug, series } (the article
@@ -24,11 +24,11 @@
 {#if info}
 	{#if position === 'top'}
 		<p class="banner meta">
-			# series · part {info.index + 1} of {info.parts.length} in
-			<a href={`/series/${info.def.id}/`}>{info.def.title}</a>
+			# project · part {info.index + 1} of {info.parts.length} in
+			<a href={`/projects/${info.def.id}/`}>{info.def.title}</a>
 		</p>
 	{:else}
-		<nav class="pager" aria-label="Series navigation">
+		<nav class="pager" aria-label="Project navigation">
 			{#if info.prev}
 				<a class="card prev" href={`/blog/${info.prev.slug}/`}>
 					<span class="meta">← part {info.index}</span>
@@ -44,13 +44,13 @@
 					<span class="title">{info.next.title}</span>
 				</a>
 			{:else}
-				<a class="card next done" href={`/series/${info.def.id}/`}>
-					<span class="meta">series complete ✓</span>
+				<a class="card next done" href={`/projects/${info.def.id}/`}>
+					<span class="meta">all parts read ✓</span>
 					<span class="title">Revisit {info.def.title}</span>
 				</a>
 			{/if}
 		</nav>
-		<p class="meta all"><a href={`/series/${info.def.id}/`}>All parts of {info.def.title} →</a></p>
+		<p class="meta all"><a href={`/projects/${info.def.id}/`}>All parts of {info.def.title} →</a></p>
 	{/if}
 {/if}
 

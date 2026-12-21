@@ -1,17 +1,17 @@
 /**
  * Site-wide configuration — the ONE file to edit when personalising the blog.
  *
- * `themes` is the controlled vocabulary for the `theme` frontmatter field.
- * A fixed list (rather than free text) means the Topics pages can never drift
- * out of sync with the posts, and a typo in frontmatter surfaces as an obvious
- * "unknown theme" instead of a silently missing article.
+ * Posts are organised by free categories, written in each post's frontmatter
+ * (`categories: [Project, Game, JavaScript]`): as many as fit, no list to
+ * register them in. The Posts sidebar, /categories/ and the gallery are all
+ * built from whatever the posts say.
  */
 export const site = {
   // name: 'The Residual',
-  name: "Unchecked Expressions",
+  name: "Rodrigo Vallejos",
   tagline: "what remains after the model fits",
   description:
-    "Notes on data science for researchers — tutorials, paper reviews, visualisation and coding challenges in R and Python.",
+    "Data science by a researcher: personal projects, data visualizations, re-analyses of public data and regular challenges like TidyTuesday, in R and Python.",
 
   // Your handle, used in the footer, about page and social links.
   author: "Rodrigo Vallejos",
@@ -26,10 +26,19 @@ export const site = {
   // is still a real page, so the item works as a plain link if the dropdown
   // is never opened (and for crawlers, which do not open disclosures).
   nav: [
-    { href: "/blog/", label: "Posts", icon: "posts" },
-    { href: "/topics/", label: "Topics", menu: "browse", icon: "topics" },
-    { href: "/about/", label: "About", icon: "about" },
+    { href: "/blog/", label: "Posts" },
+    { href: "/projects/", label: "Projects" },
+    { href: "/visualizations/", label: "Visualizations" },
+    { href: "/about/", label: "About" },
   ],
+
+  // A post in any of these categories (matched without regard to case or
+  // punctuation) is shown in the Visualizations gallery.
+  gallery: ["Data visualization", "Visualization", "TidyTuesday"],
+
+  // A post in this category, outside any series, is a one-part project on
+  // the Projects page. Every series is a project already.
+  projectCategory: "Project",
 };
 
 export const social = [
@@ -63,86 +72,35 @@ export const social = [
 ];
 
 /**
- * The browse axes — the four different ways a reader can slice the archive.
- * These populate the Topics dropdown AND the Topics hub page, so the two can
- * never disagree about which views exist.
+ * The categories a post had before categories were free: a post that still
+ * has `theme: <id>` and no `categories` is filed under the matching label.
+ * Nothing needs to be added here; new posts use `categories` instead.
  */
-export const browseAxes = [
-  {
-    href: "/topics/",
-    icon: "topics",
-    label: "By category",
-    blurb: "What kind of article it is.",
-  },
-  {
-    href: "/series/",
-    icon: "series",
-    label: "By series",
-    blurb: "Multi-part projects, in reading order.",
-  },
-  {
-    href: "/tags/",
-    icon: "tag",
-    label: "By tag",
-    blurb: "Methods, languages and datasets.",
-  },
-  {
-    href: "/archive/",
-    icon: "year",
-    label: "By year",
-    blurb: "Everything published, newest first.",
-  },
-];
-
-/** The six article topics this blog publishes, with card blurbs. */
-export const themes = [
-  {
-    id: "opinion",
-    label: "Opinion",
-    blurb: "Takes on practice, tooling and culture in research.",
-  },
-  {
-    id: "review",
-    label: "Article review",
-    blurb: "Close readings of papers — methods first.",
-  },
-  {
-    id: "tutorial",
-    label: "Tutorial",
-    blurb: "Step-by-step guides, in R and Python side by side.",
-  },
-  {
-    id: "visualization",
-    label: "Data visualization",
-    blurb: "Making figures that tell the truth.",
-  },
-  {
-    id: "analysis",
-    label: "Public-data analysis",
-    blurb: "TidyTuesday and academic datasets, worked end to end.",
-  },
-  {
-    id: "challenge",
-    label: "Coding challenge",
-    blurb: "Project Euler, Rosalind, LeetCode and friends, dissected.",
-  },
-];
+export const legacyThemes = {
+  opinion: "Opinion",
+  review: "Article review",
+  tutorial: "Tutorial",
+  visualization: "Data visualization",
+  analysis: "Public-data analysis",
+  challenge: "Coding challenge",
+};
 
 /**
- * Series — ordered, multi-article projects. A post joins a series with two
- * frontmatter fields:  `series: <id>`  and  `part: <n>`.
- * Defining titles HERE (once) rather than in every post's frontmatter means
- * a series can't end up with three slightly different names, and a typo in a
- * post's `series:` field shows up as an obviously unlinked article.
+ * Projects — the Projects page. A post joins one with frontmatter
+ * `series: <id>` and `part: <n>`; that is all a project needs. An entry here
+ * is optional, for what the posts cannot say on their own: a better title
+ * than the id, a blurb, and links to a playable demo or the code.
+ *
+ *   { id: "flappy-bird-evolved", title: "Flappy Bird, evolved",
+ *     blurb: "…", demo: "https://…", code: "https://github.com/…" }
+ *
+ * Without an entry, the title comes from any part's `project:` frontmatter
+ * (or the id, made readable), the blurb from the first part's description,
+ * and the links from any part's `demo:` and `code:`.
  */
-export const series = [];
+export const projects = [];
 
-/** Look up a series record by id (null if the id is unknown). */
-export function seriesById(id) {
-  return series.find((s) => s.id === id) ?? null;
-}
-
-/** Look up a theme's display label, falling back to the raw id. */
-export function themeLabel(id) {
-  return themes.find((t) => t.id === id)?.label ?? id;
+/** The registered record for a project id, or null. */
+export function projectById(id) {
+  return projects.find((p) => p.id === id) ?? null;
 }

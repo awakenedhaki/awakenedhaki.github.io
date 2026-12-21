@@ -34,7 +34,7 @@ export async function load({ params }) {
 
 	return {
 		content: mod.default, // the compiled article component
-		meta: mod.metadata // the frontmatter (title, date, theme, tags, ...)
+		meta: mod.metadata // the frontmatter (title, date, categories, tags, ...)
 	};
 }
 

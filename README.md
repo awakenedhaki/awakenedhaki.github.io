@@ -21,7 +21,7 @@ npm run dev           # http://localhost:5173
 | Command | What it does |
 | --- | --- |
 | `npm run new "Title"` | Scaffold a draft at `content/posts/<slug>/index.md` (`-- --series <id> --part <n>` to join a series). |
-| `npm run status` | Report every post and flag problems: missing description, unknown theme or series, unquoted date, missing figure. |
+| `npm run status` | Report every post and flag problems: missing description, no categories, unquoted date, missing figure. |
 | `npm run sync` | Copy **published** posts from `content/posts/` into `src/posts/`. What the deploy runs. |
 | `npm run sync:drafts` | Same, drafts included. Local preview only: the build refuses to run with a draft in `src/posts/`. |
 | `npm run dev` | Dev server, drafts readable at their URLs. |
@@ -56,11 +56,11 @@ directory, such as a separate content repository. More on the workflow in
 ---
 title: My post title
 date: "2026-06-10"          # quoted, so YAML keeps it a string
-theme: tutorial             # opinion | review | tutorial | visualization | analysis | challenge
+categories: [Project, Game] # free text, as many as fit; each gets a page at /categories/<name>/
 tags: [r, python, statistics]
 description: One-sentence summary shown in listings and meta tags.
 published: false            # true to publish; false keeps it out of the build
-series: my-project          # optional, with `part: 1`
+series: my-project          # optional, with `part: 1`: makes it part of a project
 toc: true                   # optional; false hides the table of contents
 ---
 
@@ -122,14 +122,26 @@ Body of the aside, full Markdown allowed.
 Folded code is still in the prerendered HTML, so search engines and the site
 search see it.
 
-### Series
+### Categories, projects and the gallery
 
-Register the series once in `src/lib/site.js`
-(`{ id: 'my-project', title: 'My project', blurb: '…' }`), then add
-`series: my-project` and `part: n` to each post. Each article gets a
-"part i of n" banner and previous/next links, and the series gets a page at
-`/series/my-project/`. A post naming an unregistered series is flagged by
-`npm run status` and gets no series page.
+**Categories** are free text: write whatever fits in `categories: [...]` and
+the Posts sidebar, `/categories/` and the post's chips pick it up, with
+counts. Spelling differences in case or punctuation merge into one category.
+A post that still has the older `theme: <id>` and no `categories` is filed
+under that theme's label (`legacyThemes` in `src/lib/site.js`).
+
+**Projects** (`/projects/`) are multi-part work. Add `series: my-project` and
+`part: n` to each post: the project gets a page at `/projects/my-project/`,
+and each article a "part i of n" banner and previous/next links. Set the
+title with `project: "My project"` in any part, and optionally `demo:` and
+`code:` links to a playable version and the repository; the blurb is the
+first part's description. An entry in `projects` in `src/lib/site.js`
+(`{ id, title, blurb, demo, code }`) overrides all of these. A single post
+filed under the category `Project` is a one-part project.
+
+**Visualizations** (`/visualizations/`) is a gallery of every post filed
+under one of `site.gallery` (by default `Data visualization`,
+`Visualization` and `TidyTuesday`), shown by its first figure.
 
 ### Table of contents
 
@@ -175,7 +187,7 @@ on phones. For very large scatters, rasterise the data layer
 
 ## Look and feel
 
-- `src/lib/site.js`: name, tagline, author, navigation, topics and series.
+- `src/lib/site.js`: name, tagline, author, navigation, gallery categories and project details.
 - `src/routes/about/+page.svelte`: the about page.
 - `src/app.css`: the token blocks at the top control colours, type and
   spacing in both themes.
@@ -230,14 +242,14 @@ src/
 ├── app.css             design tokens and global styles
 ├── posts/              build artefact from `npm run sync` (git-ignored)
 ├── lib/
-│   ├── site.js         name, nav, topics, series
+│   ├── site.js         name, nav, gallery, projects
 │   ├── posts.js        post registry, from the generated posts.data.json
 │   ├── figures.js      SVG sanitising and theme colour remapping
 │   └── components/     CodeTabs, Callout, CodeFold, Figure, Toc, SeriesNav, …
 └── routes/
     ├── +page.svelte    home
     ├── blog/           index with filters; [slug]/ is one page per post
-    ├── topics/ tags/ series/ archive/   listing pages
+    ├── projects/ visualizations/ categories/ tags/ archive/   listing pages
     └── about/
 static/                 CNAME, favicon, robots.txt, _headers
 tests/unit/             Vitest: figures, contrast, bundle size, hosting

@@ -3,18 +3,25 @@
 	 * Root layout: loads global CSS once, frames every page with the header
 	 * and footer.
 	 *
-	 * No font imports. The type stack is the reader's own system UI font (see
-	 * --font-body in app.css), matching FixIt. That removes four @fontsource
-	 * packages and every webfont request: nothing to download, nothing to
-	 * block first paint, no flash of fallback type.
+	 * Fonts are bundled from @fontsource and served from this site (font-src
+	 * 'self'): Newsreader for headings, Public Sans for text, JetBrains Mono
+	 * for labels and code. Each face declares font-display: swap, and the
+	 * browser fetches only the weights and scripts a page uses.
 	 */
+	import '@fontsource/newsreader/400.css';
+	import '@fontsource/newsreader/400-italic.css';
+	import '@fontsource/newsreader/500.css';
+	import '@fontsource/public-sans/400.css';
+	import '@fontsource/public-sans/500.css';
+	import '@fontsource/public-sans/600.css';
+	import '@fontsource/jetbrains-mono/400.css';
+	import '@fontsource/jetbrains-mono/500.css';
 	/*
 	 * KaTeX's stylesheet. Self-hosted through the npm package rather than a CDN
 	 * link, so there is no third-party request and the version is pinned by the
 	 * lockfile.
 	 *
-	 * This is the one webfont concession on the site: KaTeX ships its own math
-	 * faces and there is no system fallback that renders integrals and matrices
+	 * KaTeX ships its own math faces and there is no system fallback that renders integrals and matrices
 	 * acceptably. Browsers fetch only the few faces a page actually references,
 	 * so a post with no math downloads no math fonts.
 	 */

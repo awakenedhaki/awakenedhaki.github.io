@@ -8,10 +8,6 @@ import { expect, test } from '@playwright/test';
 
 const ARTICLE = '/blog/iris-quick-eda';
 
-async function openMenu(page, summary) {
-	await page.locator(summary).click();
-}
-
 async function expectTargets(page, selector) {
 	const els = await page.locator(selector).filter({ visible: true }).all();
 	expect(els.length, `${selector} matched nothing visible`).toBeGreaterThan(0);
@@ -28,17 +24,11 @@ test.describe('40 px targets', () => {
 		test(`header, footer, share row, menus and code tabs at ${width}px`, async ({ page }) => {
 			await page.setViewportSize({ width, height: 800 });
 			await page.goto(ARTICLE);
-			await expectTargets(page, 'header nav > a, header summary, header button');
+			await expectTargets(page, 'header nav > a, header button');
 			await expectTargets(page, 'footer a');
 			await expectTargets(page, '.share a, .share button');
 			await expectTargets(page, '.codetabs [role="tab"]');
 			await expectTargets(page, '.codefold summary');
-
-			await openMenu(page, 'header .menu:not(:has(fieldset)) summary');
-			await expectTargets(page, 'header .menu nav a');
-			await page.keyboard.press('Escape');
-
-			await openMenu(page, 'header summary[aria-label^="Theme"]');
 			await expectTargets(page, 'header fieldset label');
 		});
 	}
@@ -59,7 +49,7 @@ const focusRing = (page) =>
 		};
 	});
 
-test('keyboard pass: header, both menus, code tabs and code folds show a focus ring', async ({ page }) => {
+test('keyboard pass: header, the theme toggles, code tabs and code folds show a focus ring', async ({ page }) => {
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await page.goto(ARTICLE, { waitUntil: 'networkidle' }); // code tabs are built on mount
 
@@ -78,15 +68,11 @@ test('keyboard pass: header, both menus, code tabs and code folds show a focus r
 		await check();
 	}
 
-	// Inside each menu, opened from the keyboard.
-	for (const summary of ['header .menu:not(:has(fieldset)) summary', 'header summary[aria-label^="Theme"]']) {
-		await page.locator(summary).focus();
-		await page.keyboard.press('Enter');
-		for (let i = 0; i < 6; i++) {
-			await page.keyboard.press('Tab');
-			await check();
-		}
-		await page.keyboard.press('Escape');
+	// The theme toggles, moved through with the arrow keys.
+	await page.getByRole('radio', { name: 'System' }).focus();
+	for (const key of ['ArrowLeft', 'ArrowLeft', 'ArrowRight', 'ArrowRight']) {
+		await page.keyboard.press(key);
+		await check();
 	}
 
 	// Code tabs: arrow keys move the selection (focus follows in WP9).

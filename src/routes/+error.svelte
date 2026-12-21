@@ -32,7 +32,7 @@
 </p>
 
 <p>
-	Try <a href="/blog/">all posts</a>, browse <a href="/topics/">by topic</a>, or go
+	Try <a href="/blog/">all posts</a>, browse <a href="/categories/">by category</a>, or go
 	back to the <a href="/">home page</a>.
 </p>
 

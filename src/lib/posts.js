@@ -31,7 +31,8 @@ const entries = postsData;
 
 /**
  * All published posts, newest first.
- * Each entry: { slug, title, date, theme, tags, description }.
+ * Each entry: { slug, title, date, categories, tags, description, figure?,
+ * series?, part?, project?, demo?, code? }.
  */
 export const posts = entries
 	// The generator already excludes drafts; this is a cheap second guard so a
@@ -143,10 +144,44 @@ export function tagCounts() {
 		.sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 
-/* ---- series helpers -------------------------------------------------------
-   A post opts into a series via frontmatter (`series: <id>`, `part: <n>`).
-   Parts are ordered by `part`, falling back to date if numbers are missing. */
-import { seriesById } from './site.js';
+/* ---- categories ----------------------------------------------------------
+   Free text, as many per post as fit. A category's URL is its slug, so
+   "Data visualization" and "data-visualization" are one category, shown
+   with the spelling its first (newest) post used. */
+import { slug as slugger } from 'github-slugger';
+import { site, projectById } from './site.js';
+
+/** URL-safe id for a category name: 'Data visualization' -> 'data-visualization'. */
+export const categorySlug = (name) => slugger(String(name));
+
+/** Every category with its post count, most used first, then by name. */
+export function categoryCounts() {
+	const found = new Map();
+	for (const post of posts) {
+		for (const name of post.categories ?? []) {
+			const id = categorySlug(name);
+			const entry = found.get(id) ?? { name, slug: id, count: 0 };
+			entry.count += 1;
+			found.set(id, entry);
+		}
+	}
+	return [...found.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+/** Whether a post is filed under the category with this slug. */
+export const inCategory = (post, id) => (post.categories ?? []).some((c) => categorySlug(c) === id);
+
+/** The posts shown in the Visualizations gallery (site.gallery). */
+export function galleryPosts() {
+	const ids = site.gallery.map(categorySlug);
+	return posts.filter((post) => ids.some((id) => inCategory(post, id)));
+}
+
+/* ---- projects -------------------------------------------------------------
+   A project is every post sharing a `series: <id>` (in reading order), or a
+   single post filed under site.projectCategory outside any series. Titles,
+   blurbs and links come from the optional entry in site.js, else from the
+   posts' own frontmatter. */
 
 /** All published posts in a series, in reading order. */
 export function seriesPosts(seriesId) {
@@ -155,17 +190,55 @@ export function seriesPosts(seriesId) {
 		.sort((a, b) => (a.part ?? 0) - (b.part ?? 0) || new Date(a.date) - new Date(b.date));
 }
 
+/** 'flappy-bird-evolved' -> 'Flappy bird evolved'. */
+const readable = (id) => id.replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+
+function describe(id, parts) {
+	const def = projectById(id) ?? {};
+	const first = parts[0];
+	const pick = (key) => def[key] ?? parts.find((p) => p[key])?.[key];
+	return {
+		id,
+		title: def.title ?? pick('project') ?? readable(id),
+		blurb: def.blurb ?? first.description,
+		demo: pick('demo') ?? null,
+		code: pick('code') ?? null,
+		parts,
+		cover: first,
+		updated: parts.reduce((d, p) => (p.date > d ? p.date : d), first.date)
+	};
+}
+
 /**
- * Everything an article needs to render its series navigation:
- * { def, parts, index, prev, next } — or null if the post isn't in a series
- * (or names a series id that isn't registered in site.js, which is the typo
- * signal described there).
+ * Every project, most recently updated first:
+ * [{ id, title, blurb, demo, code, parts, cover, updated }]. A one-post
+ * project's id is the post's slug.
+ */
+export function allProjects() {
+	const ids = [...new Set(posts.map((p) => p.series).filter(Boolean))];
+	const series = ids.map((id) => describe(id, seriesPosts(id)));
+	const single = posts
+		.filter((p) => !p.series && inCategory(p, categorySlug(site.projectCategory)))
+		.map((p) => describe(p.slug, [p]));
+	return [...series, ...single].sort((a, b) => b.updated.localeCompare(a.updated));
+}
+
+/** A multi-part project by id, or null. */
+export function projectBySeries(id) {
+	const parts = seriesPosts(id);
+	return parts.length ? describe(id, parts) : null;
+}
+
+/**
+ * Everything an article needs to render its project navigation:
+ * { def, parts, index, prev, next } — or null if the post isn't one part of
+ * a series.
  */
 export function seriesInfo(post) {
 	if (!post?.series) return null;
-	const def = seriesById(post.series);
+	const def = projectBySeries(post.series);
 	if (!def) return null;
-	const parts = seriesPosts(post.series);
+	const parts = def.parts;
 	const index = parts.findIndex((p) => p.slug === post.slug);
 	if (index < 0) return null;
 	return {

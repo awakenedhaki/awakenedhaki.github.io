@@ -8,7 +8,7 @@ for (const [from, to] of [
 	['/blog', '/blog/'],
 	['/tags', '/tags/'],
 	['/blog/iris-quick-eda', '/blog/iris-quick-eda/'],
-	['/topics/tutorial', '/topics/tutorial/']
+	['/categories/tutorial', '/categories/tutorial/']
 ]) {
 	test(`${from} redirects to ${to} and loads`, async ({ page }) => {
 		const response = await page.goto(from);

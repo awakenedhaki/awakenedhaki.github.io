@@ -1,17 +1,29 @@
 <script>
 	/**
-	 * Home page.
-	 *
-	 * The hero pairs the intro copy with the site mark (the hex logo), drawn
-	 * large. It is decorative, so it is hidden from assistive tech.
+	 * Home page: a hero (kicker, headline, intro, two actions, and the
+	 * residuals figure), the latest posts, projects and charts as cards, a
+	 * row of counts, and a short about. A section with nothing in it is left
+	 * out.
 	 */
-	import { site, themes } from '$lib/site.js';
-	import { posts } from '$lib/posts.js';
-	import PostCard from '$lib/components/PostCard.svelte';
-	import SocialLinks from '$lib/components/SocialLinks.svelte';
-	import HexLogo from '$lib/components/HexLogo.svelte';
+	import { site } from '$lib/site.js';
+	import { posts, postYear, allProjects, galleryPosts, categoryCounts } from '$lib/posts.js';
+	import PostTile from '$lib/components/PostTile.svelte';
+	import ProjectTile from '$lib/components/ProjectTile.svelte';
+	import Cover from '$lib/components/Cover.svelte';
+	import Residuals from '$lib/components/Residuals.svelte';
 
 	const recent = posts.slice(0, 3);
+	const projects = allProjects();
+	const charts = galleryPosts();
+	const categories = categoryCounts();
+
+	const since = posts.length ? Math.min(...posts.map(postYear)) : new Date().getFullYear();
+	const stats = [
+		{ value: posts.length, label: posts.length === 1 ? 'post' : 'posts' },
+		{ value: projects.length, label: projects.length === 1 ? 'project' : 'projects' },
+		{ value: categories.length, label: categories.length === 1 ? 'category' : 'categories' },
+		{ value: since, label: 'writing since' }
+	];
 </script>
 
 <svelte:head>
@@ -21,88 +33,243 @@
 
 <section class="hero">
 	<div class="copy">
-		<p class="meta"><span aria-hidden="true">#</span> a data-science blog for researchers</p>
-		<h1>{site.name}</h1>
-		<p class="tagline">
-			{site.tagline} — tutorials, paper reviews, visualisation and coding
-			challenges, in <strong>R</strong> and <strong>Python</strong> side by side.
+		<p class="kicker">A data-science blog for researchers</p>
+		<h1>What <em>remains</em> after the model fits.</h1>
+		<p class="intro">
+			Personal projects, data visualizations, re-analyses of public data and regular challenges
+			like TidyTuesday, in R and Python.
 		</p>
-		<div class="socials-row">
-			<SocialLinks />
-		</div>
-
-		<p class="meta themes-line">
-			{#each themes as t, i}{i ? ' · ' : ''}<a href={`/topics/${t.id}/`}>{t.label.toLowerCase()}</a>{/each}
+		<p class="actions">
+			<a class="button primary" href="/blog/">Read the posts</a>
+			<a class="button" href="/about/">About</a>
 		</p>
 	</div>
 
-	<div class="logo">
-		<HexLogo size={200} />
-	</div>
+	<figure class="figure">
+		<div class="plot"><Residuals seed="home" points={46} marked={3} label="residual" /></div>
+		<figcaption>Figure 1. A fitted line, and what it leaves behind.</figcaption>
+	</figure>
 </section>
 
 <section>
-	<h2 class="section-title"><span class="meta"></span><span aria-hidden="true">##</span> Latest posts</h2>
-	{#each recent as post}
-		<PostCard {post} />
+	<div class="section-head">
+		<h2 class="kicker">Recent posts</h2>
+		<a href="/blog/">See all →</a>
+	</div>
+	<div class="grid three">
+		{#each recent as post}
+			<PostTile {post} />
+		{/each}
+	</div>
+</section>
+
+{#if projects.length}
+	<section>
+		<div class="section-head">
+			<h2 class="kicker">Projects</h2>
+			<a href="/projects/">All projects →</a>
+		</div>
+		<div class="grid three">
+			{#each projects.slice(0, 3) as project (project.id)}
+				<ProjectTile {project} />
+			{/each}
+		</div>
+	</section>
+{/if}
+
+{#if charts.length}
+	<section>
+		<div class="section-head">
+			<h2 class="kicker">Visualizations</h2>
+			<a href="/visualizations/">All charts →</a>
+		</div>
+		<div class="grid charts">
+			{#each charts.slice(0, 4) as post (post.slug)}
+				<a class="chart" href={`/blog/${post.slug}/`}>
+					<Cover {post} ratio="4 / 3" />
+					<span class="name">{post.title}</span>
+				</a>
+			{/each}
+		</div>
+	</section>
+{/if}
+
+<dl class="stats">
+	{#each stats as s}
+		<div>
+			<dt>{s.label}</dt>
+			<dd>{s.value}</dd>
+		</div>
 	{/each}
-	<p class="all-link"><a href="/blog/">All posts →</a></p>
+</dl>
+
+<section class="about">
+	<h2 class="kicker">About</h2>
+	<p>{site.description}</p>
+	<p>Written by {site.author}. <a href="/about/">More about me and this blog</a>.</p>
 </section>
 
 <style>
-	.socials-row {
-		margin: 1.25rem 0 0.25rem;
+	section + section,
+	.stats + section {
+		margin-top: var(--space-14);
 	}
 
+	/* ---- hero ------------------------------------------------------------- */
 	.hero {
 		display: grid;
-		grid-template-columns: 1.2fr 1fr;
-		gap: 2.5rem;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		gap: var(--space-12);
 		align-items: center;
-		padding-block: 2rem 3.5rem;
-		border-bottom: 1px solid var(--divider);
+		margin-bottom: var(--space-14);
 	}
 
 	h1 {
-		font-size: var(--type-display);
-		letter-spacing: var(--tracking-display);
-		margin: 0.4rem 0 0.8rem;
+		margin: 0 0 var(--space-5);
+		font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+		line-height: 1.1;
+		letter-spacing: -0.015em;
+		overflow-wrap: break-word;
+	}
+	h1 em {
+		color: var(--accent);
 	}
 
-	.tagline {
-		font-size: var(--type-body-l);
+	.intro {
+		max-width: 34rem;
+		margin: 0 0 var(--space-7);
+		font-size: 1.15rem;
 		color: var(--muted);
-		max-width: 32rem;
 	}
 
-	.themes-line a {
-		color: var(--ink);
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin: 0;
+	}
+
+	.figure {
+		margin: 0;
+		padding: var(--space-5) var(--space-5) var(--space-4);
+		border: 1px solid var(--divider);
+		border-radius: var(--radius-card);
+		background: var(--tile);
+	}
+	.plot {
+		aspect-ratio: 16 / 10;
+	}
+	figcaption {
+		margin-top: var(--space-3);
+		font-family: var(--font-mono);
+		font-size: var(--type-meta);
+		color: var(--muted);
+	}
+
+	/* ---- section heads and grids ----------------------------------------- */
+	.section-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: var(--space-4);
+		margin-bottom: var(--space-4);
+	}
+	.section-head .kicker {
+		margin: 0;
+	}
+	.section-head a {
+		font-size: var(--type-body);
+		color: var(--accent);
 		text-decoration: none;
 	}
-	.themes-line a:hover {
+	.section-head a:hover {
 		text-decoration-line: underline;
 	}
 
-	/* --- the logo ---------------------------------------------------------- */
-	.logo {
-		justify-self: end;
+	.grid {
+		display: grid;
+		gap: var(--space-6);
+	}
+	.grid.three {
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	}
+	.grid.charts {
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
 	}
 
-	.section-title {
-		font-size: var(--type-headline);
-		margin-top: 2.5rem;
+	.chart {
+		display: flex;
+		flex-direction: column;
+		background: var(--tile);
+		border: 1px solid var(--divider);
+		border-radius: var(--radius-card);
+		overflow: hidden;
+		color: var(--ink);
+		text-decoration: none;
+		transition: border-color 120ms ease;
+	}
+	.chart:hover {
+		border-color: var(--outline);
+	}
+	.chart:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.chart .name {
+		padding: var(--space-3) var(--space-4);
+		font-family: var(--font-display);
+		font-size: var(--type-title);
+		font-weight: 500;
+		line-height: 1.3;
+	}
+	.chart:hover .name {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
 	}
 
-	.all-link {
-		margin-top: 1.4rem;
+	/* ---- stats ------------------------------------------------------------ */
+	.stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		gap: var(--space-6) var(--space-8);
+		margin: var(--space-14) 0 0;
+		padding-block: var(--space-6);
+		border-block: 1px solid var(--divider);
+	}
+	.stats div {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: var(--space-2);
+	}
+	.stats dd {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 2.4rem;
+		font-weight: 500;
+		line-height: 1;
+		letter-spacing: -0.015em;
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.stats dt {
+		font-size: var(--type-body);
+		color: var(--muted);
 	}
 
-	@media (max-width: 720px) {
+	/* ---- about ------------------------------------------------------------ */
+	.about {
+		max-width: 70ch;
+	}
+	.about p {
+		margin: 0 0 var(--space-4);
+	}
+	.about a {
+		color: var(--accent);
+	}
+
+	@media (max-width: 767px) {
 		.hero {
 			grid-template-columns: 1fr;
-		}
-		.logo {
-			justify-self: start;
+			gap: var(--space-8);
 		}
 	}
 </style>

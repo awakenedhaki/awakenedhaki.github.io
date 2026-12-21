@@ -66,7 +66,7 @@ const frontmatter = [
 	'---',
 	`title: "${title.replace(/"/g, '\\"')}"`,
 	`date: "${today}"`,
-	'theme: tutorial',
+	'categories: []',
 	...(series ? [`series: ${series}`, `part: ${part ?? 1}`] : []),
 	'tags: []',
 	'description: ',
