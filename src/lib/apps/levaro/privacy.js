@@ -34,6 +34,50 @@ export const versions = [
 		languagesLabel: 'Languages',
 		description:
 			'What Levaro, a gym log for Android, stores on your phone, when data leaves the app, and how to delete it.'
+	},
+	{
+		lang: 'de',
+		name: 'Deutsch',
+		href: `${base}de/`,
+		title: 'Datenschutzerklärung für Levaro',
+		updatedLabel: 'Zuletzt aktualisiert:',
+		languagesLabel: 'Sprachen',
+		note: 'Diese Datenschutzerklärung wurde von einer KI übersetzt und nicht von Menschen geprüft, die Deutsch fließend sprechen. Die englische Fassung ist das Original.',
+		original: 'Englische Fassung lesen',
+		description: 'Was Levaro, ein Trainingslog für Android, auf deinem Handy speichert, wann Daten die App verlassen und wie du sie löschst.'
+	},
+	{
+		lang: 'es',
+		name: 'Español',
+		href: `${base}es/`,
+		title: 'Política de privacidad de Levaro',
+		updatedLabel: 'Última actualización:',
+		languagesLabel: 'Idiomas',
+		note: 'Esta política la ha traducido una IA y no la ha revisado ninguna persona que hable español con fluidez. La versión en inglés es la original.',
+		original: 'Leer la versión en inglés',
+		description: 'Qué guarda en tu teléfono Levaro, un registro de gimnasio para Android, cuándo salen datos de la app y cómo borrarlos.'
+	},
+	{
+		lang: 'fr',
+		name: 'Français',
+		href: `${base}fr/`,
+		title: 'Politique de confidentialité de Levaro',
+		updatedLabel: 'Dernière mise à jour :',
+		languagesLabel: 'Langues',
+		note: 'Cette politique a été traduite par une IA et n’a pas été relue par des personnes qui parlent couramment français. La version anglaise est l’original.',
+		original: 'Lire la version anglaise',
+		description: 'Ce que Levaro, un carnet de musculation pour Android, enregistre sur votre téléphone, quand des données quittent l’app et comment les supprimer.'
+	},
+	{
+		lang: 'it',
+		name: 'Italiano',
+		href: `${base}it/`,
+		title: 'Informativa sulla privacy di Levaro',
+		updatedLabel: 'Ultimo aggiornamento:',
+		languagesLabel: 'Lingue',
+		note: 'Questa informativa è stata tradotta da un’IA e non è stata controllata da persone che parlano correntemente italiano. La versione inglese è l’originale.',
+		original: 'Leggi la versione inglese',
+		description: 'Che cosa salva sul tuo telefono Levaro, un diario di palestra per Android, quando i dati escono dall’app e come eliminarli.'
 	}
 ];
 

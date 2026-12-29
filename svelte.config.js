@@ -31,7 +31,15 @@ const config = {
 		prerender: {
 			// Pages no other page links to, so the crawl from / never finds them:
 			// the app privacy policies Google Play links to.
-			entries: ['*', '/apps/sudoku/privacy/', '/apps/levaro/privacy/'],
+			entries: [
+				'*',
+				'/apps/sudoku/privacy/',
+				'/apps/levaro/privacy/',
+				'/apps/levaro/privacy/de/',
+				'/apps/levaro/privacy/es/',
+				'/apps/levaro/privacy/fr/',
+				'/apps/levaro/privacy/it/',
+			],
 
 			// Post, tag and series pages exist only once a post (or a series in
 			// src/lib/site.js) does, so on an empty blog these routes legitimately
