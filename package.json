@@ -8,7 +8,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "prebuild": "node scripts/check-drafts.mjs && node scripts/check-figures.mjs && node scripts/build-search-index.mjs && node scripts/build-seo.mjs",
+    "prebuild": "node scripts/check-drafts.mjs && node scripts/check-figures.mjs && node scripts/check-policies.mjs && node scripts/build-search-index.mjs && node scripts/build-seo.mjs",
     "new": "node scripts/new-post.mjs",
     "status": "node scripts/status.mjs",
     "sync": "node scripts/sync-content.mjs",
