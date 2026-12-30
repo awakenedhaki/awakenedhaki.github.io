@@ -29,7 +29,7 @@ export const versions = [
 		lang: 'en',
 		name: 'English',
 		href: base,
-		title: 'Privacy policy for Levaro',
+		title: 'Levaro privacy policy',
 		updatedLabel: 'Last updated:',
 		languagesLabel: 'Languages',
 		description:
