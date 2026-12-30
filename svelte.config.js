@@ -34,6 +34,12 @@ const config = {
 			entries: [
 				'*',
 				'/apps/sudoku/privacy/',
+				'/apps/chamani/privacy/',
+				'/apps/chamani/privacy/de/',
+				'/apps/chamani/privacy/es/',
+				'/apps/chamani/privacy/fr/',
+				'/apps/chamani/privacy/it/',
+				// Chamani's old addresses, which lead to the ones above.
 				'/apps/levaro/privacy/',
 				'/apps/levaro/privacy/de/',
 				'/apps/levaro/privacy/es/',

@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * One language version of Levaro's privacy policy. The page passes its
+	 * One language version of Chamani's privacy policy. The page passes its
 	 * language and the text; everything else comes from privacy.js.
 	 */
 	import { site } from '$lib/site.js';
@@ -26,7 +26,7 @@
 <!-- The site marks every page as English, so the policy names its own language:
      a screen reader then reads a translation with the right voice. -->
 <article class="prose" {lang}>
-	<p class="meta" lang="en"><span aria-hidden="true">#</span> apps · levaro</p>
+	<p class="meta" lang="en"><span aria-hidden="true">#</span> apps · chamani</p>
 	<h1>{version.title}</h1>
 	<p>
 		<em
