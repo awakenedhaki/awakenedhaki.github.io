@@ -100,4 +100,4 @@ Wenn sich diese Datenschutzerklärung ändert, findest du die neue Fassung unter
 
 ## 11. Kontakt
 
-Bei Fragen zum Datenschutz schreibe an awakenedhaki unter rvallejos@awakenedhaki.dev.
+Bei Fragen zum Datenschutz schreibe an awakenedhaki unter support@awakenedhaki.dev.

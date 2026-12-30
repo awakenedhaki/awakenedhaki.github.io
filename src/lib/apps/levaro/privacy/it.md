@@ -100,4 +100,4 @@ Se questa informativa cambia, la nuova versione sarà su https://awakenedhaki.de
 
 ## 11. Contatti
 
-Per domande sulla privacy, scrivi a awakenedhaki all’indirizzo rvallejos@awakenedhaki.dev.
+Per domande sulla privacy, scrivi a awakenedhaki all’indirizzo support@awakenedhaki.dev.

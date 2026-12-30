@@ -100,4 +100,4 @@ If this policy changes, the new version will be at https://awakenedhaki.dev/apps
 
 ## 11. Contact
 
-For questions about privacy, write to awakenedhaki at rvallejos@awakenedhaki.dev.
+For questions about privacy, write to awakenedhaki at support@awakenedhaki.dev.

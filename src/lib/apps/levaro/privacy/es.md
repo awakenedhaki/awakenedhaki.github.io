@@ -100,4 +100,4 @@ Si esta política cambia, la nueva versión estará en https://awakenedhaki.dev/
 
 ## 11. Contacto
 
-Si tienes preguntas sobre privacidad, escribe a awakenedhaki a la dirección rvallejos@awakenedhaki.dev.
+Si tienes preguntas sobre privacidad, escribe a awakenedhaki a la dirección support@awakenedhaki.dev.
