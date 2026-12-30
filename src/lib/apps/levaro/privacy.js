@@ -15,7 +15,7 @@
 
 /** Date of the policy, as YYYY-MM-DD. scripts/check-policies.mjs stops the
  *  build while this, or anything in the text, is still a [PLACEHOLDER]. */
-export const updated = '[DATE]';
+export const updated = '2026-12-29';
 
 const base = '/apps/levaro/privacy/';
 
